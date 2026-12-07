@@ -502,6 +502,13 @@
       font-size: 0.89rem;
     }
 
+    .sync-status {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
     #resultSection {
       display: none;
     }
@@ -755,7 +762,8 @@
     <section class="lux-card" id="resultSection">
       <span class="pill-badge" id="uiResBadge">진단 결과 리포트</span>
       <h2 class="dim-title" id="uiResTitle" style="font-size:1.35rem;border:none;background:none;padding:0;margin:0 0 8px;">다문화 성격 5차원 역량 결과표</h2>
-      <p class="desc-text" id="metaSummary" style="margin-bottom:12px;"></p>
+      <p class="desc-text" id="metaSummary" style="margin-bottom:6px;"></p>
+      <div class="sync-status no-print" id="syncStatus"></div>
 
       <div class="kpi-grid" id="kpiGrid"></div>
 
@@ -804,6 +812,8 @@
   </div>
 
   <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxeUEN7Sbfd6Enri5ymeGOtMRbDyXTSl8YU923XTqpOgRV2AlqTvHdIRhX428Y5SzYf/exec";
+
     const NATIONALITIES = [
       { value: "", labels: { ko: "국적을 선택하세요", vi: "Chọn quốc tịch", km: "ជ្រើសរើសសញ្ជាតិ", th: "เลือกสัญชาติ", lo: "ເລືອກສັນຊາດ", ja: "国籍を選択してください", tl: "Piliin ang nasyonalidad", zh: "请选择国籍" } },
       { value: "베트남", labels: { ko: "베트남", vi: "Việt Nam", km: "វៀតណាម", th: "เวียดนาม", lo: "ຫວຽດນາມ", ja: "ベトナム", tl: "Vietnam", zh: "越南" } },
@@ -867,6 +877,9 @@
         csv: "결과 CSV 저장",
         print: "인쇄 / PDF 저장",
         footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        syncSaved: "응답이 구글 시트에 자동 기록되어 분석이 갱신되었습니다.",
+        syncAlready: "이미 구글 시트에 기록된 응답입니다. (새 응답은 '전체 초기화' 후 제출해 주세요.)",
+        syncErr: "전송 확인이 지연되었습니다: ",
         grades: { high: "높음", mid: "보통", low: "보완 필요" }
       },
       vi: {
@@ -909,6 +922,9 @@
         csv: "Lưu kết quả CSV",
         print: "In / Lưu PDF",
         footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        syncSaved: "Đã tự động ghi nhận câu trả lời lên Google Sheets.",
+        syncAlready: "Câu trả lời này đã được gửi lên Google Sheets.",
+        syncErr: "Lỗi đồng bộ: ",
         grades: { high: "Cao", mid: "Trung bình", low: "Cần hỗ trợ" }
       },
       km: {
@@ -951,6 +967,9 @@
         csv: "រក្សាទុក CSV",
         print: "បោះពុម្ព / PDF",
         footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        syncSaved: "បានកត់ត្រាចម្លើយទៅកាន់ Google Sheets ដោយស្វ័យប្រវត្តិ។",
+        syncAlready: "ចម្លើយនេះត្រូវបានផ្ញើទៅកាន់ Google Sheets រួចហើយ។",
+        syncErr: "បញ្ហាការផ្ទុកទិន្នន័យ៖ ",
         grades: { high: "ខ្ពស់", mid: "មធ្យម", low: "ត្រូវការគាំទ្រ" }
       },
       th: {
@@ -993,6 +1012,9 @@
         csv: "บันทึก CSV",
         print: "พิมพ์ / บันทึก PDF",
         footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        syncSaved: "บันทึกคำตอบลง Google Sheets อัตโนมัติเรียบร้อยแล้ว",
+        syncAlready: "คำตอบนี้ถูกส่งไปยัง Google Sheets แล้ว",
+        syncErr: "เกิดข้อผิดพลาดในการส่งข้อมูล: ",
         grades: { high: "สูง", mid: "ปานกลาง", low: "ควรสนับสนุน" }
       },
       lo: {
@@ -1035,6 +1057,9 @@
         csv: "ບັນທຶກ CSV",
         print: "ພິມ / PDF",
         footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        syncSaved: "ບັນທຶກຄຳຕອບລົງ Google Sheets ອັດຕະໂນມັດແລ້ວ.",
+        syncAlready: "ຄຳຕອບນີ້ຖືກສົ່ງໄປຍັງ Google Sheets ແລ້ວ.",
+        syncErr: "ເກີດຂໍ້ຜິດພາດໃນການສົ່ງຂໍ້ມູນ: ",
         grades: { high: "ສູງ", mid: "ປານກາງ", low: "ຄວນສະໜັບສະໜູນ" }
       },
       ja: {
@@ -1077,6 +1102,9 @@
         csv: "CSV保存",
         print: "印刷 / PDF保存",
         footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        syncSaved: "回答がGoogleスプレッドシートに自動記録されました。",
+        syncAlready: "この回答はすでにGoogleスプレッドシートに送信済みです。",
+        syncErr: "送信エラー: ",
         grades: { high: "高い", mid: "普通", low: "要サポート" }
       },
       tl: {
@@ -1119,6 +1147,9 @@
         csv: "I-save ang CSV",
         print: "I-print / PDF",
         footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        syncSaved: "Awtomatikong naitala ang sagot sa Google Sheets.",
+        syncAlready: "Naipadala na ang sagot na ito sa Google Sheets.",
+        syncErr: "Babala sa pagpapadala: ",
         grades: { high: "Mataas", mid: "Katamtaman", low: "Kailangan ng Suporta" }
       },
       zh: {
@@ -1161,6 +1192,9 @@
         csv: "保存 CSV",
         print: "打印 / 保存 PDF",
         footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        syncSaved: "作答数据已自动记录至 Google 表格。",
+        syncAlready: "当前作答已记录至 Google 表格。",
+        syncErr: "同步提示：",
         grades: { high: "较高", mid: "中等", low: "需加强" }
       }
     };
@@ -1554,6 +1588,7 @@
     let showKoSub = true;
     let jumpIdx = 0;
     let latestReport = null;
+    let lastSyncedSignature = null;
 
     function readAnswers() {
       const map = {};
@@ -1711,7 +1746,7 @@
 
       updateProgress();
       if (latestReport) {
-        showResults(false);
+        showResults(false, false);
       }
     }
 
@@ -1790,7 +1825,41 @@
       svg.innerHTML = markup;
     }
 
-    function showResults(shouldScroll = true) {
+    async function sendToGoogleSheet(payload) {
+      const t = UI_LANGS[curLang];
+      const statusEl = document.getElementById("syncStatus");
+
+      const sig = JSON.stringify({
+        lang: payload.lang,
+        name: payload.name,
+        nat: payload.nat,
+        stay: payload.stay,
+        rawAnswers: payload.rawAnswers
+      });
+
+      if (lastSyncedSignature === sig) {
+        statusEl.textContent = t.syncAlready;
+        statusEl.style.color = "var(--navy-mid)";
+        return;
+      }
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        lastSyncedSignature = sig;
+        statusEl.textContent = t.syncSaved;
+        statusEl.style.color = "var(--high)";
+      } catch (err) {
+        statusEl.textContent = t.syncErr + err.message;
+        statusEl.style.color = "var(--low)";
+      }
+    }
+
+    function showResults(shouldScroll = true, shouldSync = true) {
       const t = UI_LANGS[curLang];
       const ans = readAnswers();
       if (Object.keys(ans).length < QUESTIONS.length) {
@@ -1837,8 +1906,8 @@
 
       const name = document.getElementById("respName").value.trim() || t.anon;
       const nat = getSelectedNationality();
-      const stayVal = document.getElementById("respStay").value;
-      const stayObj = STAY_PERIODS.find((s) => s.value === stayVal);
+      const stayCode = document.getElementById("respStay").value;
+      const stayObj = STAY_PERIODS.find((s) => s.value === stayCode);
       const stayLabel = stayObj ? (stayObj.labels[curLang] || stayObj.labels.ko) : t.unselected;
 
       document.getElementById("metaSummary").textContent = t.metaFmt
@@ -1917,15 +1986,22 @@
         lang: curLang,
         name,
         nat,
-        stay: stayLabel,
+        stay: stayCode || stayLabel,
+        stayLabel,
         ranked,
         totalSum,
         totalAvg: totalAvg.toFixed(2),
-        totalGrade: totalClass.label
+        totalGrade: totalClass.label,
+        rawAnswers: ans
       };
 
       const sec = document.getElementById("resultSection");
       sec.style.display = "block";
+
+      if (shouldSync) {
+        sendToGoogleSheet(latestReport);
+      }
+
       if (shouldScroll) {
         sec.scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -1950,7 +2026,7 @@
 
     document.getElementById("mpqForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      showResults(true);
+      showResults(true, true);
     });
 
     document.getElementById("btnReset").addEventListener("click", () => {
@@ -1960,9 +2036,11 @@
         document.querySelectorAll(".miss-chip").forEach((el) => el.remove());
         document.getElementById("respNatOther").value = "";
         document.getElementById("warnBox").style.display = "none";
+        document.getElementById("syncStatus").textContent = "";
         document.getElementById("resultSection").style.display = "none";
         jumpIdx = 0;
         latestReport = null;
+        lastSyncedSignature = null;
         renderQuestions();
       }, 0);
     });
@@ -1981,7 +2059,7 @@
         "전체합계", "전체평균", "종합수준"
       ];
       const values = [
-        r.lang, r.name, r.nat, r.stay,
+        r.lang, r.name, r.nat, r.stayLabel,
         byKey.empathy.sum, byKey.empathy.avg.toFixed(2),
         byKey.openness.sum, byKey.openness.avg.toFixed(2),
         byKey.initiative.sum, byKey.initiative.avg.toFixed(2),
