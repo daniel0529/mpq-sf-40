@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPQ-SF · 다문화 성격 척도(40문항) 진단 및 결과 분석</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0c192c;
+      --navy-mid: #1a3154;
+      --gold: #b58938;
+      --gold-bright: #d6ad5c;
+      --gold-soft: #f7f1e3;
+      --gold-border: rgba(181, 137, 56, 0.38);
+      --ivory: #f5f2eb;
+      --ivory-warm: #ece6d8;
+      --white: #ffffff;
+      --sheen: #fdfcf9;
+      --ink: #161e2a;
+      --muted: #596475;
+      --line: #e2dcd0;
+      --line-gold: #d5c4a1;
+      --high: #145a40;
+      --high-bg: #e6f4ee;
+      --mid: #1a3154;
+      --mid-bg: #eef2f8;
+      --low: #8f4b0a;
+      --low-bg: #fff0de;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card:
+        0 24px 54px -20px rgba(12, 25, 44, 0.16),
+        0 6px 18px -6px rgba(12, 25, 44, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 36px 18px 96px;
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -10%, rgba(181, 137, 56, 0.16), transparent 70%),
+        radial-gradient(circle at 10% 20%, rgba(12, 25, 44, 0.05), transparent 42%),
+        radial-gradient(circle at 90% 75%, rgba(181, 137, 56, 0.09), transparent 45%),
+        var(--ivory);
+      color: var(--ink);
+      font-family: "Noto Sans KR", sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* 상단 헤더 및 진행 바 */
+    .top-bar {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-lg);
+      padding: 14px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 28px rgba(12, 25, 44, 0.09);
+    }
+
+    .top-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .progress-stat {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--ivory-warm);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy), var(--gold-bright));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* 럭셔리 카드 */
+    .lux-card {
+      position: relative;
+      background: linear-gradient(180deg, var(--white) 0%, var(--sheen) 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 34px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lux-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(181, 137, 56, 0.2);
+      border-radius: calc(var(--radius-xl) - 7px);
+      pointer-events: none;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .en-sub {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin: 0 0 4px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: "Noto Serif KR", serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .gold-divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold), transparent);
+      margin: 14px 0 18px;
+    }
+
+    .desc-text {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-mid);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(181, 137, 56, 0.18);
+    }
+
+    /* 차원 그룹 */
+    .dim-block {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-gold);
+    }
+
+    .dim-block:first-child {
+      margin-top: 8px;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .dim-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 12px 16px;
+      background: var(--gold-soft);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius-sm);
+    }
+
+    .dim-title {
+      font-family: "Noto Serif KR", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .dim-caption {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .q-row {
+      padding: 16px 12px;
+      margin: 2px -12px;
+      border-radius: var(--radius-md);
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 96px;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .q-row:last-child {
+      border-bottom: none;
+    }
+
+    .q-row.unanswered-focus {
+      background: var(--low-bg);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 0 4px rgba(181, 137, 56, 0.16);
+    }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .q-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--ivory-warm);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .rev-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--low);
+      background: var(--low-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .miss-chip {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #991b1b;
+      background: #fee2e2;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .q-prompt {
+      font-size: 0.99rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 4px 0 11px;
+    }
+
+    .likert-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(110px, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .likert-grid {
+        grid-template-columns: 1fr;
+      }
+      .lux-card {
+        padding: 22px 18px;
+      }
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-label:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .opt-label input {
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .opt-label.active {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: var(--white);
+      border-color: var(--navy);
+      font-weight: 600;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(12, 25, 44, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--line-gold);
+    }
+
+    .btn-ghost:hover {
+      background: var(--gold-soft);
+    }
+
+    .warn-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--low-bg);
+      border: 1px solid var(--gold-border);
+      color: var(--low);
+      font-weight: 700;
+      font-size: 0.89rem;
+    }
+
+    /* 결과 대시보드 */
+    #resultSection {
+      display: none;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .kpi-k {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-v {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .kpi-s {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .visual-grid {
+      display: grid;
+      grid-template-columns: minmax(270px, 340px) 1fr;
+      gap: 26px;
+      align-items: center;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 780px) {
+      .visual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .radar-box {
+      display: flex;
+      justify-content: center;
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.89rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .bar-bg {
+      height: 10px;
+      background: var(--ivory-warm);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fg {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy), var(--gold-bright));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      font-size: 0.89rem;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    td.left, th.left {
+      text-align: left;
+    }
+
+    .badge-high {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--high-bg);
+      color: var(--high);
+      font-weight: 700;
+      font-size: 0.79rem;
+    }
+
+    .badge-mid {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--mid-bg);
+      color: var(--mid);
+      font-weight: 700;
+      font-size: 0.79rem;
+    }
+
+    .badge-low {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--low-bg);
+      color: var(--low);
+      font-weight: 700;
+      font-size: 0.79rem;
+    }
+
+    .profile-report {
+      margin-top: 20px;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 0.92rem;
+    }
+
+    .profile-report h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .foot {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: var(--white); padding: 0; }
+      .lux-card { box-shadow: none; border: 1px solid #bbb; }
+      .lux-card::before { display: none; }
+      #resultSection { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar no-print">
+      <div class="top-bar-row">
+        <span class="brand-mark">✦ MPQ-SF · MULTICULTURAL PERSONALITY SCALE (40 ITEMS)</span>
+        <span class="progress-stat" id="progressText">응답 진행: 0 / 40 (0%)</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <section class="lux-card">
+      <span class="pill-badge">다문화 성격 척도 단축형 · 5차원 40문항</span>
+      <div class="en-sub">MULTICULTURAL PERSONALITY QUESTIONNAIRE — SHORT FORM (VAN DER ZEE &amp; OUDENHOVEN)</div>
+      <h1>문화다양성 역량 및 다문화 성격 진단 (40문항)</h1>
+      <div class="gold-divider"></div>
+      <p class="desc-text">
+        반 데르 제(van der Zee)와 아우덴호번(Oudenhoven)의 다문화 성격 이론을 바탕으로 구성된 5개 차원(문화적 공감·개방성·사회적 주도성·정서적 안정성·유연성, 각 8문항) 자가진단입니다. 평소 자신의 생각과 행동에 가장 가까운 번호를 선택해 주세요.
+      </p>
+
+      <div class="meta-grid">
+        <div class="field">
+          <label for="respName">성명 / 이니셜 (선택)</label>
+          <input type="text" id="respName" placeholder="예: 홍길동 / 참여자-01" />
+        </div>
+        <div class="field">
+          <label for="respRole">소속 · 활용 맥락</label>
+          <select id="respRole">
+            <option value="교육·연수">교육·연수 과정</option>
+            <option value="상담·코칭">상담·심리코칭</option>
+            <option value="조직·기관">조직·기관 문화진단</option>
+            <option value="지역사회·가족">지역사회·다문화 현장</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="respExp">타문화·국제 경험</label>
+          <select id="respExp">
+            <option value="초기·기초">초기·기초 단계</option>
+            <option value="1~3년">1~3년 경험</option>
+            <option value="3~7년">3~7년 경험</option>
+            <option value="7년 이상">7년 이상 심화 경험</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="lux-card no-print">
+      <div class="dim-header" style="margin-bottom:18px;">
+        <div>
+          <h2 class="dim-title">응답 척도 안내 (1점 ~ 5점)</h2>
+          <div class="dim-caption">1: 전혀 그렇지 않다 · 2: 그렇지 않다 · 3: 보통이다 · 4: 그렇다 · 5: 매우 그렇다</div>
+        </div>
+      </div>
+
+      <form id="mpqForm">
+        <div id="itemsContainer"></div>
+        <div class="warn-box" id="warnBox"></div>
+        <div class="action-bar">
+          <button type="submit" class="btn btn-primary" id="btnSubmit">결과 및 프로파일 보기</button>
+          <button type="reset" class="btn btn-ghost" id="btnReset">전체 초기화</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="lux-card" id="resultSection">
+      <span class="pill-badge">진단 결과 리포트</span>
+      <h2>다문화 성격 5차원 역량 결과표</h2>
+      <p class="desc-text" id="metaSummary" style="margin-bottom:12px;"></p>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="visual-grid">
+        <div class="radar-box">
+          <svg id="radarSvg" width="290" height="275" viewBox="0 0 290 275" aria-label="5개 차원 방사형 차트"></svg>
+        </div>
+        <div class="bar-list" id="barList"></div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">성격 차원 (각 8문항)</th>
+              <th>합계 (/40)</th>
+              <th>평균 (/5.0)</th>
+              <th>수준</th>
+              <th class="left">차원별 해석 및 실행 제안</th>
+            </tr>
+          </thead>
+          <tbody id="resultTbody"></tbody>
+          <tfoot>
+            <tr>
+              <th class="left">전체 종합 (40문항)</th>
+              <th id="footSum">-</th>
+              <th id="footAvg">-</th>
+              <th id="footGrade">-</th>
+              <th class="left" id="footNote">-</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="profile-report" id="profileReport"></div>
+
+      <div class="action-bar no-print">
+        <button type="button" class="btn btn-ghost" id="btnCsv">결과 CSV 저장</button>
+        <button type="button" class="btn btn-ghost" onclick="window.print()">인쇄 / PDF 저장</button>
+      </div>
+    </section>
+
+    <footer class="foot no-print">
+      MPQ-SF (40-Item Multicultural Personality Framework) · 개인 자가진단 및 역량 시각화 도구
+    </footer>
+  </div>
+
+  <script>
+    const SCALE_LABELS = [
+      "1. 전혀 그렇지 않다",
+      "2. 그렇지 않다",
+      "3. 보통이다",
+      "4. 그렇다",
+      "5. 매우 그렇다"
+    ];
+
+    const DIMENSIONS = [
+      {
+        key: "empathy",
+        name: "1. 문화적 공감 (Cultural Empathy)",
+        short: "문화적 공감",
+        caption: "타인의 감정·관점·배경을 세심하게 포착하고 이해하는 힘",
+        guide: {
+          high: "상대의 감정과 문화적 맥락을 민감하게 읽고 공감하는 힘이 뛰어납니다. 경청·중재·멘토링 역할에서 강점을 발휘합니다.",
+          mid: "일상적인 공감 역량은 갖추었으나, 익숙하지 않은 행동 앞에서는 관점을 넓히는 연습이 더해지면 좋습니다.",
+          low: "상대 입장을 헤아리기보다 내 기준을 우선시하기 쉬운 상태입니다. '왜 그렇게 느꼈을까?'를 묻는 경청 연습을 권합니다."
+        }
+      },
+      {
+        key: "openness",
+        name: "2. 개방성 (Open-mindedness)",
+        short: "개방성",
+        caption: "낯선 문화·관습·가치관에 편견 없이 열려 있는 태도",
+        guide: {
+          high: "다양한 생활 방식과 가치관에 열린 태도를 지니고 있으며, 다름을 배움의 기회로 전환합니다.",
+          mid: "기본적인 수용성은 있으나 일부 전통·관습이나 가치관 차이에서는 조심스러운 편입니다.",
+          low: "익숙한 기준과 방식에 머무르기 쉬운 시기입니다. 편견을 점검하고 서로의 문화를 나눌 안전한 접점을 넓혀 보세요."
+        }
+      },
+      {
+        key: "initiative",
+        name: "3. 사회적 주도성 (Social Initiative)",
+        short: "사회적 주도성",
+        caption: "새로운 관계와 모임, 소통 기회에 주저하지 않고 먼저 다가가는 적극성",
+        guide: {
+          high: "낯선 자리나 관계 형성에서도 능동적으로 다가가며, 소통의 물꼬를 트는 추진력이 강합니다.",
+          mid: "관심과 의지는 있으나 분위기에 따라 신중해지는 편으로, 소규모 모임이나 반구조화된 활동에서 편하게 발휘됩니다.",
+          low: "새로운 관계나 모임 앞에서 위축되기 쉬운 상태입니다. 작은 인사나 소수 인원과의 대화부터 부담 없이 시작해 보세요."
+        }
+      },
+      {
+        key: "stability",
+        name: "4. 정서적 안정성 (Emotional Stability)",
+        short: "정서적 안정성",
+        caption: "낯선 환경, 언어 장벽, 갈등이나 스트레스 상황에서도 평정심을 유지하는 힘",
+        guide: {
+          high: "문화적 긴장이나 오해가 생겨도 쉽게 흔들리지 않고 차분하게 상황을 다룹니다.",
+          mid: "평소에는 안정적이지만 예기치 못한 갈등이나 언어적 압박이 커질 때 긴장이 올라올 수 있습니다.",
+          low: "낯선 상황과 갈등에서 불안이나 피로감을 크게 느끼기 쉬운 상태입니다. 심리적 안전망과 스트레스 회복 루틴을 우선 챙기세요."
+        }
+      },
+      {
+        key: "flexibility",
+        name: "5. 유연성 (Flexibility)",
+        short: "유연성",
+        caption: "예상치 못한 상황이나 규칙·방식의 변화에 경직되지 않고 전략을 바꾸는 능력",
+        guide: {
+          high: "환경과 조건이 달라져도 계획과 방식을 유연하게 조정하며 현실적인 해법을 잘 찾습니다.",
+          mid: "상황 변화에 적응할 수 있으나, 갑작스러운 규칙 변경이나 모호한 상황에서는 시간이 조금 필요할 수 있습니다.",
+          low: "정해진 틀이나 익숙한 절차가 바뀔 때 답답함을 느끼기 쉬운 상태입니다. 대안 시나리오를 미리 하나씩 준비해 보면 좋습니다."
+        }
+      }
+    ];
+
+    const QUESTIONS = [
+      // 1. 문화적 공감 (Q1~Q8)
+      { id: 1, dim: "empathy", rev: false, text: "나는 상대가 처한 문화적 배경과 상황을 고려해 마음을 이해하려 한다." },
+      { id: 2, dim: "empathy", rev: false, text: "나는 말로 직접 표현하지 않아도 상대의 표정이나 분위기에서 감정을 잘 알아차린다." },
+      { id: 3, dim: "empathy", rev: false, text: "나는 나와 다른 삶의 경험을 가진 사람의 고민도 진심으로 공감할 수 있다." },
+      { id: 4, dim: "empathy", rev: false, text: "나는 타인의 입장에서 생각해보며 왜 그런 반응을 보였는지 헤아려 본다." },
+      { id: 5, dim: "empathy", rev: false, text: "나는 문화 차이로 어려움을 겪는 사람의 마음을 따뜻하게 받아줄 수 있다." },
+      { id: 6, dim: "empathy", rev: true,  text: "나는 나와 다른 배경을 가진 사람의 속마음을 이해하려 애쓰지 않는 편이다." },
+      { id: 7, dim: "empathy", rev: true,  text: "나는 다른 사람의 감정이나 입장을 살피기보다 내 생각부터 앞세우게 된다." },
+      { id: 8, dim: "empathy", rev: true,  text: "나는 낯선 문화권 사람의 행동이 이해되지 않을 때 무관심하게 넘겨버린다." },
+
+      // 2. 개방성 (Q9~Q16)
+      { id: 9, dim: "openness", rev: false, text: "나는 나와 다른 생활 습관이나 문화를 접할 때 호기심을 갖고 살펴본다." },
+      { id: 10, dim: "openness", rev: false, text: "나는 다양한 배경의 사람들과 어울리며 새로운 관점을 배우는 것을 좋아한다." },
+      { id: 11, dim: "openness", rev: false, text: "나는 전통이나 관습이 달라도 그 나름의 의미와 가치를 인정하려 한다." },
+      { id: 12, dim: "openness", rev: false, text: "나는 처음 접하는 음식, 예절, 문화 행사도 열린 마음으로 경험해 보려 한다." },
+      { id: 13, dim: "openness", rev: false, text: "나는 정답이 하나가 아니라고 생각하며 여러 방식의 가능성을 열어둔다." },
+      { id: 14, dim: "openness", rev: true,  text: "나는 익숙한 방식과 다른 문화를 보면 본능적으로 거부감이 든다." },
+      { id: 15, dim: "openness", rev: true,  text: "나는 '우리 방식'이 가장 옳다는 고정관념을 쉽게 내려놓지 못한다." },
+      { id: 16, dim: "openness", rev: true,  text: "나는 나와 다른 가치관을 가진 사람과는 거리를 두는 편이다." },
+
+      // 3. 사회적 주도성 (Q17~Q24)
+      { id: 17, dim: "initiative", rev: false, text: "나는 새로운 모임이나 낯선 사람들과의 자리에서도 먼저 말을 걸어보는 편이다." },
+      { id: 18, dim: "initiative", rev: false, text: "나는 공동체 활동이나 팀 프로젝트에서 역할을 맡아 주도적으로 움직인다." },
+      { id: 19, dim: "initiative", rev: false, text: "나는 말이 잘 통하지 않더라도 몸짓, 번역, 쉬운 단어 등을 활용해 소통을 시도한다." },
+      { id: 20, dim: "initiative", rev: false, text: "나는 새로운 사람을 만나는 과정에서 에너지를 얻고 관계를 넓혀간다." },
+      { id: 21, dim: "initiative", rev: false, text: "나는 모임이나 대화의 분위기를 자연스럽게 이끌어가는 편이다." },
+      { id: 22, dim: "initiative", rev: true,  text: "나는 낯선 사람들이 많은 자리에 가면 말수가 줄고 구석에 머물게 된다." },
+      { id: 23, dim: "initiative", rev: true,  text: "나는 누군가 먼저 다가오기 전까지는 스스로 인사를 건네기 어렵다." },
+      { id: 24, dim: "initiative", rev: true,  text: "나는 새로운 환경에서 사람들과 어울릴 기회를 만들지 않고 기다리는 편이다." },
+
+      // 4. 정서적 안정성 (Q25~Q32)
+      { id: 25, dim: "stability", rev: false, text: "나는 낯선 환경에 놓여도 쉽게 흔들리지 않고 마음을 추스를 수 있다." },
+      { id: 26, dim: "stability", rev: false, text: "나는 의사소통에서 실수를 하더라도 과도하게 위축되거나 자책하지 않는다." },
+      { id: 27, dim: "stability", rev: false, text: "나는 문화 차이로 오해가 생겨도 감정적으로 치우치지 않고 차분히 대응한다." },
+      { id: 28, dim: "stability", rev: false, text: "나는 예측하지 못한 변수나 긴장되는 순간에도 평정심을 유지하려 한다." },
+      { id: 29, dim: "stability", rev: false, text: "나는 스트레스가 쌓여도 스스로 회복하는 나름의 방법(휴식·전환)을 가지고 있다." },
+      { id: 30, dim: "stability", rev: true,  text: "나는 낯선 상황이나 갈등이 생기면 가슴이 뛰고 쉽게 불안해진다." },
+      { id: 31, dim: "stability", rev: true,  text: "나는 작은 오해나 실수에도 크게 당황해 하루 종일 신경이 쓰인다." },
+      { id: 32, dim: "stability", rev: true,  text: "나는 환경이 급격히 달라지면 심리적으로 쉽게 지치고 예민해진다." },
+
+      // 5. 유연성 (Q33~Q40)
+      { id: 33, dim: "flexibility", rev: false, text: "나는 계획이나 규칙이 갑자기 바뀌어도 상황에 맞춰 빠르게 방식을 조정한다." },
+      { id: 34, dim: "flexibility", rev: false, text: "나는 한 가지 방법이 통하지 않으면 다른 접근법을 시도하는 데 주저하지 않는다." },
+      { id: 35, dim: "flexibility", rev: false, text: "나는 일 처리나 관계에서 정해진 틀만 고집하기보다 현실에 맞게 바꾼다." },
+      { id: 36, dim: "flexibility", rev: false, text: "나는 불확실하고 모호한 상황에서도 유연하게 대처할 수 있다." },
+      { id: 37, dim: "flexibility", rev: false, text: "나는 새로운 환경의 기준에 맞춰 내 행동과 일정을 조율할 수 있다." },
+      { id: 38, dim: "flexibility", rev: true,  text: "나는 세운 계획이나 루틴이 틀어지면 크게 답답함을 느낀다." },
+      { id: 39, dim: "flexibility", rev: true,  text: "나는 익숙한 절차가 바뀌면 새로운 방식에 적응하기까지 오래 걸린다." },
+      { id: 40, dim: "flexibility", rev: true,  text: "나는 상황이 달라져도 이전과 똑같은 방식으로만 해결하려 한다." }
+    ];
+
+    let jumpIdx = 0;
+    let latestReport = null;
+
+    function renderQuestions() {
+      const container = document.getElementById("itemsContainer");
+      container.innerHTML = "";
+
+      DIMENSIONS.forEach((dim) => {
+        const block = document.createElement("div");
+        block.className = "dim-block";
+
+        const header = document.createElement("div");
+        header.className = "dim-header";
+        header.innerHTML = `
+          <h2 class="dim-title">${dim.name}</h2>
+          <span class="dim-caption">${dim.caption}</span>
+        `;
+        block.appendChild(header);
+
+        const dimQs = QUESTIONS.filter((q) => q.dim === dim.key);
+        dimQs.forEach((q) => {
+          const row = document.createElement("div");
+          row.className = "q-row";
+          row.id = `q_row_${q.id}`;
+
+          const revHtml = q.rev ? `<span class="rev-chip">역채점 [R]</span>` : "";
+          const optsHtml = SCALE_LABELS.map((lbl, i) => {
+            const val = i + 1;
+            return `
+              <label class="opt-label">
+                <input type="radio" name="q_${q.id}" value="${val}" />
+                <span>${lbl}</span>
+              </label>
+            `;
+          }).join("");
+
+          row.innerHTML = `
+            <div class="q-top">
+              <span class="q-num">Q${q.id}</span>
+              ${revHtml}
+            </div>
+            <div class="q-prompt">${q.text}</div>
+            <div class="likert-grid">${optsHtml}</div>
+          `;
+
+          row.querySelectorAll('input[type="radio"]').forEach((radio) => {
+            radio.addEventListener("change", () => {
+              row.querySelectorAll(".opt-label").forEach((l) => l.classList.remove("active"));
+              radio.closest(".opt-label").classList.add("active");
+              row.classList.remove("unanswered-focus");
+              const chip = row.querySelector(".miss-chip");
+              if (chip) chip.remove();
+              document.getElementById("warnBox").style.display = "none";
+              updateProgress();
+            });
+          });
+
+          block.appendChild(row);
+        });
+
+        container.appendChild(block);
+      });
+    }
+
+    function readAnswers() {
+      const map = {};
+      QUESTIONS.forEach((q) => {
+        const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+        if (checked) map[q.id] = Number(checked.value);
+      });
+      return map;
+    }
+
+    function updateProgress() {
+      const ans = readAnswers();
+      const cnt = Object.keys(ans).length;
+      const pct = Math.round((cnt / QUESTIONS.length) * 100);
+      document.getElementById("progressText").textContent = `응답 진행: ${cnt} / ${QUESTIONS.length} (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function highlightUnanswered(ans) {
+      const missing = QUESTIONS.filter((q) => ans[q.id] === undefined);
+      if (!missing.length) return;
+
+      document.querySelectorAll(".q-row.unanswered-focus").forEach((el) => el.classList.remove("unanswered-focus"));
+      document.querySelectorAll(".miss-chip").forEach((el) => el.remove());
+
+      missing.forEach((q) => {
+        const row = document.getElementById(`q_row_${q.id}`);
+        if (row) {
+          const top = row.querySelector(".q-top");
+          if (top && !top.querySelector(".miss-chip")) {
+            const chip = document.createElement("span");
+            chip.className = "miss-chip";
+            chip.textContent = "미응답";
+            top.appendChild(chip);
+          }
+        }
+      });
+
+      const target = missing[jumpIdx % missing.length];
+      jumpIdx = (jumpIdx + 1) % missing.length;
+
+      const targetRow = document.getElementById(`q_row_${target.id}`);
+      if (targetRow) {
+        targetRow.classList.add("unanswered-focus");
+        targetRow.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      const warn = document.getElementById("warnBox");
+      warn.textContent = `아직 응답하지 않은 문항이 ${missing.length}개 있습니다 (Q${missing.map((m) => m.id).join(", Q")}). 해당 문항으로 이동했습니다.`;
+      warn.style.display = "block";
+    }
+
+    function classifyScore(avg) {
+      if (avg >= 4.0) return { label: "높음", cls: "badge-high", tier: "high" };
+      if (avg >= 3.0) return { label: "보통", cls: "badge-mid", tier: "mid" };
+      return { label: "보완 필요", cls: "badge-low", tier: "low" };
+    }
+
+    function renderPentagonRadar(avgs) {
+      const svg = document.getElementById("radarSvg");
+      const cx = 145, cy = 144, maxR = 86;
+      const n = DIMENSIONS.length;
+
+      const angleOf = (i) => -Math.PI / 2 + (2 * Math.PI * i) / n;
+      const pointOf = (i, ratio) => {
+        const a = angleOf(i);
+        return [cx + maxR * ratio * Math.cos(a), cy + maxR * ratio * Math.sin(a)];
+      };
+
+      let markup = "";
+      [0.25, 0.5, 0.75, 1].forEach((r) => {
+        const pts = DIMENSIONS.map((_, i) => pointOf(i, r).join(",")).join(" ");
+        markup += `<polygon points="${pts}" fill="none" stroke="#d8ceb9" stroke-width="1" />`;
+      });
+
+      DIMENSIONS.forEach((_, i) => {
+        const [x2, y2] = pointOf(i, 1);
+        markup += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#d8ceb9" stroke-width="1" />`;
+      });
+
+      const scorePts = DIMENSIONS.map((d, i) => pointOf(i, Math.max(0.08, avgs[d.key] / 5)).join(",")).join(" ");
+      markup += `<polygon points="${scorePts}" fill="rgba(12, 25, 44, 0.22)" stroke="#0c192c" stroke-width="2.2" />`;
+
+      DIMENSIONS.forEach((d, i) => {
+        const [px, py] = pointOf(i, Math.max(0.08, avgs[d.key] / 5));
+        markup += `<circle cx="${px}" cy="${py}" r="4.5" fill="#b58938" stroke="#ffffff" stroke-width="1.5" />`;
+
+        const [lx, ly] = pointOf(i, 1.25);
+        const anchor = Math.abs(lx - cx) < 12 ? "middle" : (lx > cx ? "start" : "end");
+        markup += `<text x="${lx}" y="${ly + 4}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#0c192c">${d.short}</text>`;
+      });
+
+      svg.innerHTML = markup;
+    }
+
+    function showResults() {
+      const ans = readAnswers();
+      if (Object.keys(ans).length < QUESTIONS.length) {
+        highlightUnanswered(ans);
+        return;
+      }
+
+      jumpIdx = 0;
+      document.getElementById("warnBox").style.display = "none";
+      document.querySelectorAll(".q-row.unanswered-focus").forEach((el) => el.classList.remove("unanswered-focus"));
+      document.querySelectorAll(".miss-chip").forEach((el) => el.remove());
+
+      const sums = {};
+      const avgs = {};
+      DIMENSIONS.forEach((d) => { sums[d.key] = 0; });
+
+      QUESTIONS.forEach((q) => {
+        const raw = ans[q.id];
+        const scored = q.rev ? 6 - raw : raw;
+        sums[q.dim] += scored;
+      });
+
+      let totalSum = 0;
+      const ranked = DIMENSIONS.map((d) => {
+        const s = sums[d.key];
+        const a = s / 8;
+        avgs[d.key] = a;
+        totalSum += s;
+        return { ...d, sum: s, avg: a };
+      });
+
+      const totalAvg = totalSum / 40;
+      const totalClass = classifyScore(totalAvg);
+      const sorted = [...ranked].sort((a, b) => b.avg - a.avg);
+      const strongest = sorted[0];
+      const weakest = sorted[sorted.length - 1];
+
+      const name = document.getElementById("respName").value.trim() || "익명 참여자";
+      const role = document.getElementById("respRole").value;
+      const exp = document.getElementById("respExp").value;
+
+      document.getElementById("metaSummary").textContent =
+        `참여자: ${name} · 활용 맥락: ${role} · 타문화 경험: ${exp}`;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-k">전체 합계 / 평균 (40문항)</div>
+          <div class="kpi-v">${totalSum} <span style="font-size:0.95rem;color:var(--muted);">/ 200</span></div>
+          <div class="kpi-s"><span class="${totalClass.cls}">${totalClass.label} (${totalAvg.toFixed(2)} / 5.0)</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-k">최고 강점 차원</div>
+          <div class="kpi-v" style="font-size:1.18rem;">${strongest.short}</div>
+          <div class="kpi-s" style="color:var(--high);">${strongest.sum} / 40 (${strongest.avg.toFixed(2)})</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-k">우선 집중 차원</div>
+          <div class="kpi-v" style="font-size:1.18rem;">${weakest.short}</div>
+          <div class="kpi-s" style="color:var(--low);">${weakest.sum} / 40 (${weakest.avg.toFixed(2)})</div>
+        </div>
+      `;
+
+      renderPentagonRadar(avgs);
+
+      document.getElementById("barList").innerHTML = ranked.map((item) => {
+        const pct = Math.round((item.sum / 40) * 100);
+        return `
+          <div>
+            <div class="bar-row-top">
+              <span>${item.name}</span>
+              <span>${item.sum} / 40 (${item.avg.toFixed(2)})</span>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fg" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("resultTbody").innerHTML = ranked.map((item) => {
+        const cl = classifyScore(item.avg);
+        return `
+          <tr>
+            <td class="left"><strong>${item.name}</strong></td>
+            <td><strong>${item.sum}</strong></td>
+            <td>${item.avg.toFixed(2)}</td>
+            <td><span class="${cl.cls}">${cl.label}</span></td>
+            <td class="left">${item.guide[cl.tier]}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("footSum").textContent = `${totalSum} / 200`;
+      document.getElementById("footAvg").textContent = totalAvg.toFixed(2);
+      document.getElementById("footGrade").innerHTML = `<span class="${totalClass.cls}">${totalClass.label}</span>`;
+      document.getElementById("footNote").textContent =
+        totalAvg >= 4.0
+          ? "다문화적 상황에 대한 수용·소통·조율 역량이 전반적으로 안정적입니다."
+          : (totalAvg >= 3.0
+            ? "기본적인 적응 역량을 갖추었으며, 낮은 차원 중심의 성장이 효과적입니다."
+            : "새로운 문화·관계 맥락에서 심리적 부담이 크므로 점진적 지원과 코칭을 권장합니다.");
+
+      document.getElementById("profileReport").innerHTML = `
+        <h3>종합 프로파일 요약</h3>
+        <p style="margin:0 0 8px;">
+          • <strong>핵심 강점 (${strongest.short}, ${strongest.avg.toFixed(2)}점):</strong> ${strongest.guide[classifyScore(strongest.avg).tier]}
+        </p>
+        <p style="margin:0;">
+          • <strong>보완 포인트 (${weakest.short}, ${weakest.avg.toFixed(2)}점):</strong> ${weakest.guide[classifyScore(weakest.avg).tier]}
+        </p>
+      `;
+
+      latestReport = { name, role, exp, ranked, totalSum, totalAvg: totalAvg.toFixed(2), totalGrade: totalClass.label };
+
+      const sec = document.getElementById("resultSection");
+      sec.style.display = "block";
+      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("mpqForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      showResults();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      setTimeout(() => {
+        document.querySelectorAll(".opt-label.active").forEach((l) => l.classList.remove("active"));
+        document.querySelectorAll(".q-row.unanswered-focus").forEach((el) => el.classList.remove("unanswered-focus"));
+        document.querySelectorAll(".miss-chip").forEach((el) => el.remove());
+        document.getElementById("warnBox").style.display = "none";
+        document.getElementById("resultSection").style.display = "none";
+        jumpIdx = 0;
+        latestReport = null;
+        updateProgress();
+      }, 0);
+    });
+
+    document.getElementById("btnCsv").addEventListener("click", () => {
+      if (!latestReport) return;
+      const r = latestReport;
+      const byKey = Object.fromEntries(r.ranked.map((x) => [x.key, x]));
+      const headers = [
+        "참여자", "활용맥락", "타문화경험",
+        "공감_합계", "공감_평균",
+        "개방성_합계", "개방성_평균",
+        "주도성_합계", "주도성_평균",
+        "안정성_합계", "안정성_평균",
+        "유연성_합계", "유연성_평균",
+        "전체합계", "전체평균", "종합수준"
+      ];
+      const values = [
+        r.name, r.role, r.exp,
+        byKey.empathy.sum, byKey.empathy.avg.toFixed(2),
+        byKey.openness.sum, byKey.openness.avg.toFixed(2),
+        byKey.initiative.sum, byKey.initiative.avg.toFixed(2),
+        byKey.stability.sum, byKey.stability.avg.toFixed(2),
+        byKey.flexibility.sum, byKey.flexibility.avg.toFixed(2),
+        r.totalSum, r.totalAvg, r.totalGrade
+      ];
+      const csv = "\uFEFF" + headers.join(",") + "\n" + values.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `mpq_sf_40_${r.name}_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderQuestions();
+    updateProgress();
+  </script>
+</body>
+</html>
