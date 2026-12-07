@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MPQ-SF · 다문화 성격 척도(40문항) 진단 및 결과 분석</title>
+  <title>MPQ-SF · 다문화 성격 척도(40문항) 진단</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+Lao:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #0c192c;
@@ -49,14 +49,14 @@
 
     body {
       margin: 0;
-      padding: 36px 18px 96px;
+      padding: 32px 16px 96px;
       background:
         radial-gradient(ellipse 90% 45% at 50% -10%, rgba(181, 137, 56, 0.16), transparent 70%),
         radial-gradient(circle at 10% 20%, rgba(12, 25, 44, 0.05), transparent 42%),
         radial-gradient(circle at 90% 75%, rgba(181, 137, 56, 0.09), transparent 45%),
         var(--ivory);
       color: var(--ink);
-      font-family: "Noto Sans KR", sans-serif;
+      font-family: "Noto Sans KR", "Noto Sans", "Noto Sans Khmer", "Noto Sans Thai", "Noto Sans Lao", sans-serif;
       line-height: 1.68;
       -webkit-font-smoothing: antialiased;
     }
@@ -66,27 +66,25 @@
       margin: 0 auto;
     }
 
-    /* 상단 헤더 및 진행 바 */
-    .top-bar {
-      position: sticky;
-      top: 12px;
-      z-index: 30;
+    .lang-bar {
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
       border: 1px solid var(--line-gold);
       border-radius: var(--radius-lg);
-      padding: 14px 22px;
-      margin-bottom: 22px;
-      box-shadow: 0 12px 28px rgba(12, 25, 44, 0.09);
+      padding: 15px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .top-bar-row {
+    .lang-bar-top {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      margin-bottom: 9px;
     }
 
     .brand-mark {
@@ -95,9 +93,80 @@
       gap: 8px;
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       color: var(--gold);
       text-transform: uppercase;
+    }
+
+    .bilingual-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy-mid);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .bilingual-toggle input {
+      accent-color: var(--navy);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .lang-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--sheen);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-pill:hover {
+      border-color: var(--gold);
+      background: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .lang-pill.active {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 6px 16px rgba(12, 25, 44, 0.22);
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-md);
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 24px rgba(12, 25, 44, 0.08);
+    }
+
+    .top-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
     }
 
     .progress-stat {
@@ -121,7 +190,6 @@
       transition: width 0.25s ease;
     }
 
-    /* 럭셔리 카드 */
     .lux-card {
       position: relative;
       background: linear-gradient(180deg, var(--white) 0%, var(--sheen) 100%);
@@ -168,11 +236,11 @@
     h1 {
       margin: 0 0 10px;
       font-family: "Noto Serif KR", serif;
-      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-size: clamp(1.46rem, 2.7vw, 2.02rem);
       font-weight: 700;
       color: var(--navy);
       letter-spacing: -0.02em;
-      line-height: 1.3;
+      line-height: 1.32;
     }
 
     .gold-divider {
@@ -190,7 +258,7 @@
 
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
       padding-top: 18px;
       border-top: 1px solid var(--line);
@@ -223,7 +291,15 @@
       box-shadow: 0 0 0 3px rgba(181, 137, 56, 0.18);
     }
 
-    /* 차원 그룹 */
+    .other-nat-wrap {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .other-nat-wrap.visible {
+      display: block;
+    }
+
     .dim-block {
       margin-top: 28px;
       padding-top: 24px;
@@ -319,13 +395,20 @@
       font-size: 0.99rem;
       font-weight: 600;
       color: var(--ink);
-      margin: 4px 0 11px;
+      margin: 4px 0;
+    }
+
+    .q-ko {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 2px 0 11px;
     }
 
     .likert-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(110px, 1fr));
       gap: 8px;
+      margin-top: 8px;
     }
 
     @media (max-width: 720px) {
@@ -359,6 +442,7 @@
     .opt-label input {
       accent-color: var(--navy);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .opt-label.active {
@@ -418,7 +502,6 @@
       font-size: 0.89rem;
     }
 
-    /* 결과 대시보드 */
     #resultSection {
       display: none;
     }
@@ -600,9 +683,29 @@
 </head>
 <body>
   <div class="wrap">
+    <header class="lang-bar no-print">
+      <div class="lang-bar-top">
+        <span class="brand-mark">✦ MPQ-SF · MULTICULTURAL PERSONALITY SCALE (40 ITEMS)</span>
+        <label class="bilingual-toggle">
+          <input type="checkbox" id="toggleKoSub" checked />
+          <span id="lblKoSub">한국어 원문 병기</span>
+        </label>
+      </div>
+      <div class="lang-pills" id="langPills">
+        <button type="button" class="lang-pill active" data-lang="ko">한국어</button>
+        <button type="button" class="lang-pill" data-lang="vi">Tiếng Việt</button>
+        <button type="button" class="lang-pill" data-lang="km">ភាសាខ្មែរ</button>
+        <button type="button" class="lang-pill" data-lang="th">ภาษาไทย</button>
+        <button type="button" class="lang-pill" data-lang="lo">ພາສາລາວ</button>
+        <button type="button" class="lang-pill" data-lang="ja">日本語</button>
+        <button type="button" class="lang-pill" data-lang="tl">Filipino</button>
+        <button type="button" class="lang-pill" data-lang="zh">简体中文</button>
+      </div>
+    </header>
+
     <div class="top-bar no-print">
       <div class="top-bar-row">
-        <span class="brand-mark">✦ MPQ-SF · MULTICULTURAL PERSONALITY SCALE (40 ITEMS)</span>
+        <span class="brand-mark" id="uiScaleHint">1. 전혀 그렇지 않다 ~ 5. 매우 그렇다</span>
         <span class="progress-stat" id="progressText">응답 진행: 0 / 40 (0%)</span>
       </div>
       <div class="progress-track">
@@ -611,48 +714,34 @@
     </div>
 
     <section class="lux-card">
-      <span class="pill-badge">다문화 성격 척도 단축형 · 5차원 40문항</span>
+      <span class="pill-badge" id="uiBadge">다문화 성격 척도 단축형 · 5차원 40문항</span>
       <div class="en-sub">MULTICULTURAL PERSONALITY QUESTIONNAIRE — SHORT FORM (VAN DER ZEE &amp; OUDENHOVEN)</div>
-      <h1>문화다양성 역량 및 다문화 성격 진단 (40문항)</h1>
+      <h1 id="uiTitle">다문화 성격 척도-단축판 (MPQ-SF · 40문항)</h1>
       <div class="gold-divider"></div>
-      <p class="desc-text">
+      <p class="desc-text" id="uiDesc">
         반 데르 제(van der Zee)와 아우덴호번(Oudenhoven)의 다문화 성격 이론을 바탕으로 구성된 5개 차원(문화적 공감·개방성·사회적 주도성·정서적 안정성·유연성, 각 8문항) 자가진단입니다. 평소 자신의 생각과 행동에 가장 가까운 번호를 선택해 주세요.
       </p>
 
       <div class="meta-grid">
         <div class="field">
-          <label for="respName">성명 / 이니셜 (선택)</label>
+          <label for="respName" id="lblName">성명 / 이니셜</label>
           <input type="text" id="respName" placeholder="예: 홍길동 / 참여자-01" />
         </div>
         <div class="field">
-          <label for="respRole">소속 · 활용 맥락</label>
-          <select id="respRole">
-            <option value="교육·연수">교육·연수 과정</option>
-            <option value="상담·코칭">상담·심리코칭</option>
-            <option value="조직·기관">조직·기관 문화진단</option>
-            <option value="지역사회·가족">지역사회·다문화 현장</option>
-          </select>
+          <label for="respNat" id="lblNat">국적</label>
+          <select id="respNat"></select>
+          <div class="other-nat-wrap" id="otherNatWrap">
+            <input type="text" id="respNatOther" placeholder="" />
+          </div>
         </div>
         <div class="field">
-          <label for="respExp">타문화·국제 경험</label>
-          <select id="respExp">
-            <option value="초기·기초">초기·기초 단계</option>
-            <option value="1~3년">1~3년 경험</option>
-            <option value="3~7년">3~7년 경험</option>
-            <option value="7년 이상">7년 이상 심화 경험</option>
-          </select>
+          <label for="respStay" id="lblStay">한국정착기간</label>
+          <select id="respStay"></select>
         </div>
       </div>
     </section>
 
     <section class="lux-card no-print">
-      <div class="dim-header" style="margin-bottom:18px;">
-        <div>
-          <h2 class="dim-title">응답 척도 안내 (1점 ~ 5점)</h2>
-          <div class="dim-caption">1: 전혀 그렇지 않다 · 2: 그렇지 않다 · 3: 보통이다 · 4: 그렇다 · 5: 매우 그렇다</div>
-        </div>
-      </div>
-
       <form id="mpqForm">
         <div id="itemsContainer"></div>
         <div class="warn-box" id="warnBox"></div>
@@ -664,8 +753,8 @@
     </section>
 
     <section class="lux-card" id="resultSection">
-      <span class="pill-badge">진단 결과 리포트</span>
-      <h2>다문화 성격 5차원 역량 결과표</h2>
+      <span class="pill-badge" id="uiResBadge">진단 결과 리포트</span>
+      <h2 class="dim-title" id="uiResTitle" style="font-size:1.35rem;border:none;background:none;padding:0;margin:0 0 8px;">다문화 성격 5차원 역량 결과표</h2>
       <p class="desc-text" id="metaSummary" style="margin-bottom:12px;"></p>
 
       <div class="kpi-grid" id="kpiGrid"></div>
@@ -681,17 +770,17 @@
         <table>
           <thead>
             <tr>
-              <th class="left">성격 차원 (각 8문항)</th>
-              <th>합계 (/40)</th>
-              <th>평균 (/5.0)</th>
-              <th>수준</th>
-              <th class="left">차원별 해석 및 실행 제안</th>
+              <th class="left" id="thDim">성격 차원 (각 8문항)</th>
+              <th id="thSum">합계 (/40)</th>
+              <th id="thAvg">평균 (/5.0)</th>
+              <th id="thGrade">수준</th>
+              <th class="left" id="thGuide">차원별 해석 및 실행 제안</th>
             </tr>
           </thead>
           <tbody id="resultTbody"></tbody>
           <tfoot>
             <tr>
-              <th class="left">전체 종합 (40문항)</th>
+              <th class="left" id="footLabel">전체 종합 (40문항)</th>
               <th id="footSum">-</th>
               <th id="footAvg">-</th>
               <th id="footGrade">-</th>
@@ -705,138 +794,855 @@
 
       <div class="action-bar no-print">
         <button type="button" class="btn btn-ghost" id="btnCsv">결과 CSV 저장</button>
-        <button type="button" class="btn btn-ghost" onclick="window.print()">인쇄 / PDF 저장</button>
+        <button type="button" class="btn btn-ghost" id="btnPrint" onclick="window.print()">인쇄 / PDF 저장</button>
       </div>
     </section>
 
-    <footer class="foot no-print">
-      MPQ-SF (40-Item Multicultural Personality Framework) · 개인 자가진단 및 역량 시각화 도구
+    <footer class="foot no-print" id="uiFooter">
+      MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)
     </footer>
   </div>
 
   <script>
-    const SCALE_LABELS = [
-      "1. 전혀 그렇지 않다",
-      "2. 그렇지 않다",
-      "3. 보통이다",
-      "4. 그렇다",
-      "5. 매우 그렇다"
+    const NATIONALITIES = [
+      { value: "", labels: { ko: "국적을 선택하세요", vi: "Chọn quốc tịch", km: "ជ្រើសរើសសញ្ជាតិ", th: "เลือกสัญชาติ", lo: "ເລືອກສັນຊາດ", ja: "国籍を選択してください", tl: "Piliin ang nasyonalidad", zh: "请选择国籍" } },
+      { value: "베트남", labels: { ko: "베트남", vi: "Việt Nam", km: "វៀតណាម", th: "เวียดนาม", lo: "ຫວຽດນາມ", ja: "ベトナム", tl: "Vietnam", zh: "越南" } },
+      { value: "캄보디아", labels: { ko: "캄보디아", vi: "Campuchia", km: "កម្ពុជា", th: "กัมพูชา", lo: "ກຳປູເຈຍ", ja: "カンボジア", tl: "Cambodia", zh: "柬埔寨" } },
+      { value: "태국", labels: { ko: "태국", vi: "Thái Lan", km: "ថៃ", th: "ไทย", lo: "ໄທ", ja: "タイ", tl: "Thailand", zh: "泰国" } },
+      { value: "라오스", labels: { ko: "라오스", vi: "Lào", km: "ឡាវ", th: "ลาว", lo: "ລາວ", ja: "ラオス", tl: "Laos", zh: "老挝" } },
+      { value: "일본", labels: { ko: "일본", vi: "Nhật Bản", km: "ជប៉ុន", th: "ญี่ปุ่น", lo: "ຍີ່ປຸ່ນ", ja: "日本", tl: "Japan", zh: "日本" } },
+      { value: "필리핀", labels: { ko: "필리핀", vi: "Philippines", km: "ហ្វីលីពីន", th: "ฟิลิปปินส์", lo: "ຟີລິບປິນ", ja: "フィリピン", tl: "Pilipinas", zh: "菲律宾" } },
+      { value: "중국", labels: { ko: "중국", vi: "Trung Quốc", km: "ចិន", th: "จีน", lo: "ຈີນ", ja: "中国", tl: "Tsina", zh: "中国" } },
+      { value: "한국", labels: { ko: "한국", vi: "Hàn Quốc", km: "កូរ៉េ", th: "เกาหลี", lo: "ເກົາຫຼີ", ja: "韓国", tl: "Korea", zh: "韩国" } },
+      { value: "기타", labels: { ko: "기타 (직접 입력)", vi: "Khác (Tự nhập)", km: "ផ្សេងៗ (បញ្ចូលដោយខ្លួនឯង)", th: "อื่นๆ (พิมพ์เอง)", lo: "ອື່ນໆ (ພິມເອງ)", ja: "その他（直接入力）", tl: "Iba pa (Ilagay)", zh: "其他（手动输入）" } }
     ];
+
+    const STAY_PERIODS = [
+      { value: "", labels: { ko: "한국정착기간을 선택하세요", vi: "Chọn thời gian định cư tại Hàn", km: "ជ្រើសរើសរយៈពេលតាំងទីលំនៅនៅកូរ៉េ", th: "เลือกระยะเวลาที่ตั้งถิ่นฐานในเกาหลี", lo: "ເລືອກໄລຍະເວລາຕັ້ງຖິ່ນຖານຢູ່ເກົາຫຼີ", ja: "韓国定着期間を選択してください", tl: "Piliin ang tagal ng paninirahan sa Korea", zh: "请选择在韩定居时间" } },
+      { value: "1년 미만", labels: { ko: "1년 미만", vi: "Dưới 1 năm", km: "ក្រោម ១ ឆ្នាំ", th: "น้อยกว่า 1 ปี", lo: "ຕ່ຳກວ່າ 1 ປີ", ja: "1年未満", tl: "Wala pang 1 taon", zh: "不满1年" } },
+      { value: "1~3년 미만", labels: { ko: "1~3년 미만", vi: "1 đến dưới 3 năm", km: "១ ទៅ ក្រោម ៣ ឆ្នាំ", th: "1 ถึงน้อยกว่า 3 ปี", lo: "1 ຫາ ຕ່ຳກວ່າ 3 ປີ", ja: "1〜3年未満", tl: "1 hanggang wala pang 3 taon", zh: "1~3年不满" } },
+      { value: "3~5년 미만", labels: { ko: "3~5년 미만", vi: "3 đến dưới 5 năm", km: "៣ ទៅ ក្រោម ៥ ឆ្នាំ", th: "3 ถึงน้อยกว่า 5 ปี", lo: "3 ຫາ ຕ່ຳກວ່າ 5 ປີ", ja: "3〜5年未満", tl: "3 hanggang wala pang 5 taon", zh: "3~5年不满" } },
+      { value: "5~10년 미만", labels: { ko: "5~10년 미만", vi: "5 đến dưới 10 năm", km: "៥ ទៅ ក្រោម ១០ ឆ្នាំ", th: "5 ถึงน้อยกว่า 10 ปี", lo: "5 ຫາ ຕ່ຳກວ່າ 10 ປີ", ja: "5〜10年未満", tl: "5 hanggang wala pang 10 taon", zh: "5~10年不满" } },
+      { value: "10년 이상", labels: { ko: "10년 이상", vi: "Từ 10 năm trở lên", km: "១០ ឆ្នាំឡើងទៅ", th: "10 ปีขึ้นไป", lo: "10 ປີຂຶ້ນໄປ", ja: "10年以上", tl: "10 taon o higit pa", zh: "10年以上" } }
+    ];
+
+    const UI_LANGS = {
+      ko: {
+        koSubLabel: "한국어 원문 병기",
+        badge: "다문화 성격 척도 단축형 · 5차원 40문항",
+        title: "다문화 성격 척도-단축판 (MPQ-SF · 40문항)",
+        desc: "반 데르 제(van der Zee)와 아우덴호번(Oudenhoven)의 다문화 성격 이론을 바탕으로 구성된 5개 차원(문화적 공감·개방성·사회적 주도성·정서적 안정성·유연성, 각 8문항) 자가진단입니다. 평소 자신의 생각과 행동에 가장 가까운 번호를 선택해 주세요.",
+        name: "성명 / 이니셜",
+        namePh: "예: 홍길동 / 참여자-01",
+        nat: "국적",
+        natOtherPh: "국적을 직접 입력해 주세요",
+        stay: "한국정착기간",
+        progress: "응답 진행",
+        scale: ["1. 전혀 그렇지 않다", "2. 그렇지 않다", "3. 보통이다", "4. 그렇다", "5. 매우 그렇다"],
+        revChip: "역채점 [R]",
+        missChip: "미응답",
+        warnMissing: "아직 응답하지 않은 문항이 {rem}개 있습니다 ({ids}). 해당 문항으로 이동했습니다.",
+        submit: "결과 및 프로파일 보기",
+        reset: "전체 초기화",
+        resBadge: "진단 결과 리포트",
+        resTitle: "다문화 성격 5차원 역량 결과표",
+        metaFmt: "참여자: {name} · 국적: {nat} · 한국정착기간: {stay}",
+        anon: "익명 참여자",
+        unselected: "미선택",
+        thDim: "성격 차원 (각 8문항)",
+        thSum: "합계 (/40)",
+        thAvg: "평균 (/5.0)",
+        thGrade: "수준",
+        thGuide: "차원별 해석 및 실행 제안",
+        footLabel: "전체 종합 (40문항)",
+        footHigh: "다문화적 상황에 대한 수용·소통·조율 역량이 전반적으로 안정적입니다.",
+        footMid: "기본적인 적응 역량을 갖추었으며, 낮은 차원 중심의 성장이 효과적입니다.",
+        footLow: "새로운 문화·관계 맥락에서 심리적 부담이 크므로 점진적 지원과 코칭을 권장합니다.",
+        kpiTotal: "전체 합계 / 평균 (40문항)",
+        kpiStrong: "최고 강점 차원",
+        kpiWeak: "우선 집중 차원",
+        reportTitle: "종합 프로파일 요약",
+        strongPrefix: "핵심 강점",
+        weakPrefix: "보완 포인트",
+        csv: "결과 CSV 저장",
+        print: "인쇄 / PDF 저장",
+        footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        grades: { high: "높음", mid: "보통", low: "보완 필요" }
+      },
+      vi: {
+        koSubLabel: "Hiển thị nguyên bản tiếng Hàn",
+        badge: "Thang đo Tính cách Đa văn hóa Rút gọn · 5 Chiều 40 Câu",
+        title: "Bảng hỏi Tính cách Đa văn hóa — Bản rút gọn (MPQ-SF · 40 Câu)",
+        desc: "Bài tự đánh giá 5 chiều (Đồng cảm văn hóa, Cởi mở, Chủ động xã hội, Ổn định cảm xúc, Linh hoạt — mỗi chiều 8 câu) dựa trên lý thuyết MPQ của van der Zee & Oudenhoven.",
+        name: "Họ tên / Viết tắt",
+        namePh: "Ví dụ: Nguyễn Minh / Tham gia-01",
+        nat: "Quốc tịch",
+        natOtherPh: "Vui lòng nhập quốc tịch",
+        stay: "Thời gian định cư tại Hàn Quốc",
+        progress: "Tiến độ trả lời",
+        scale: ["1. Hoàn toàn không đồng ý", "2. Không đồng ý", "3. Bình thường", "4. Đồng ý", "5. Hoàn toàn đồng ý"],
+        revChip: "Đảo điểm [R]",
+        missChip: "Chưa trả lời",
+        warnMissing: "Còn {rem} câu chưa trả lời ({ids}). Đã chuyển tới câu hỏi chưa trả lời.",
+        submit: "Xem kết quả & Hồ sơ",
+        reset: "Đặt lại tất cả",
+        resBadge: "Báo cáo kết quả",
+        resTitle: "Bảng kết quả năng lực 5 chiều tính cách đa văn hóa",
+        metaFmt: "Người tham gia: {name} · Quốc tịch: {nat} · Thời gian định cư tại Hàn: {stay}",
+        anon: "Người tham gia ẩn danh",
+        unselected: "Chưa chọn",
+        thDim: "Chiều tính cách (8 câu/chiều)",
+        thSum: "Tổng (/40)",
+        thAvg: "TB (/5.0)",
+        thGrade: "Mức độ",
+        thGuide: "Diễn giải & Gợi ý thực hành",
+        footLabel: "Tổng hợp toàn bộ (40 câu)",
+        footHigh: "Khả năng tiếp nhận, giao tiếp và điều hòa trong bối cảnh đa văn hóa nhìn chung rất ổn định.",
+        footMid: "Có nền tảng thích nghi cơ bản; tập trung phát triển các chiều có điểm thấp hơn sẽ hiệu quả.",
+        footLow: "Còn nhiều áp lực tâm lý trong môi trường và mối quan hệ mới; nên hỗ trợ từng bước.",
+        kpiTotal: "Tổng điểm / Trung bình (40 câu)",
+        kpiStrong: "Chiều nổi bật nhất",
+        kpiWeak: "Chiều ưu tiên rèn luyện",
+        reportTitle: "Tóm tắt hồ sơ tổng hợp",
+        strongPrefix: "Điểm mạnh cốt lõi",
+        weakPrefix: "Điểm cần bồi đắp",
+        csv: "Lưu kết quả CSV",
+        print: "In / Lưu PDF",
+        footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        grades: { high: "Cao", mid: "Trung bình", low: "Cần hỗ trợ" }
+      },
+      km: {
+        koSubLabel: "បង្ហាញអត្ថបទដើមកូរ៉េផងដែរ",
+        badge: "កម្រងវាស់បុគ្គលិកលក្ខណៈពហុវប្បធម៌ · ៥ ផ្នែក ៤០ សំណួរ",
+        title: "កម្រងសំណួរបុគ្គលិកលក្ខណៈពហុវប្បធម៌ — ទម្រង់ខ្លី (MPQ-SF · ៤០ សំណួរ)",
+        desc: "ការវាយតម្លៃដោយខ្លួនឯងលើ ៥ ផ្នែក (ការយល់ចិត្តវប្បធម៌ ភាពបើកចំហ ភាពម្ចាស់ការក្នុងសង្គម ស្ថិរភាពផ្លូវចិត្ត ភាពបត់បែន — ផ្នែកនីមួយៗ ៨ សំណួរ) ផ្អែកលើទ្រឹស្តី MPQ។",
+        name: "ឈ្មោះ / អក្សរកាត់",
+        namePh: "ឧទាហរណ៍៖ សុខ ធីតា / អ្នកចូលរួម-០១",
+        nat: "សញ្ជាតិ",
+        natOtherPh: "សូមបញ្ចូលសញ្ជាតិ",
+        stay: "រយៈពេលតាំងទីលំនៅនៅកូរ៉េ",
+        progress: "វឌ្ឍនភាពឆ្លើយ",
+        scale: ["1. មិនយល់ស្របទាល់តែសោះ", "2. មិនយល់ស្រប", "3. ធម្មតា", "4. យល់ស្រប", "5. យល់ស្របទាំងស្រុង"],
+        revChip: "ពិន្ទុបញ្ច្រាស [R]",
+        missChip: "មិនទាន់ឆ្លើយ",
+        warnMissing: "នៅសល់ {rem} សំណួរមិនទាន់ឆ្លើយ ({ids})។ បាននាំទៅកាន់សំណួរមិនទាន់ឆ្លើយ។",
+        submit: "មើលលទ្ធផល និងប្រវត្តិសមត្ថភាព",
+        reset: "កំណត់ឡើងវិញទាំងអស់",
+        resBadge: "របាយការណ៍លទ្ធផល",
+        resTitle: "តារាងលទ្ធផលសមត្ថភាព ៥ ផ្នែកពហុវប្បធម៌",
+        metaFmt: "អ្នកចូលរួម៖ {name} · សញ្ជាតិ៖ {nat} · រយៈពេលតាំងទីលំនៅនៅកូរ៉េ៖ {stay}",
+        anon: "អ្នកចូលរួមមិនបញ្ចេញឈ្មោះ",
+        unselected: "មិនបានជ្រើសរើស",
+        thDim: "ផ្នែកបុគ្គលិកលក្ខណៈ (៨ សំណួរ/ផ្នែក)",
+        thSum: "សរុប (/40)",
+        thAvg: "មធ្យម (/5.0)",
+        thGrade: "កម្រិត",
+        thGuide: "ការបកស្រាយ និងសំណើអនុវត្ត",
+        footLabel: "សរុបរួមទាំងអស់ (៤០ សំណួរ)",
+        footHigh: "សមត្ថភាពទទួលយក ទំនាក់ទំនង និងសម្របសម្រួលក្នុងបរិបទពហុវប្បធម៌មានភាពរឹងមាំល្អ។",
+        footMid: "មានមូលដ្ឋានសម្របខ្លួនល្អ គួរផ្តោតលើការអភិវឌ្ឍផ្នែកដែលមានពិន្ទុទាបជាង។",
+        footLow: "មានសម្ពាធផ្លូវចិត្តក្នុងបរិយាកាស និងទំនាក់ទំនងថ្មី គួរទទួលការគាំទ្រជាជំហានៗ។",
+        kpiTotal: "ពិន្ទុសរុប / មធ្យម (៤០ សំណួរ)",
+        kpiStrong: "ផ្នែកខ្លាំងបំផុត",
+        kpiWeak: "ផ្នែកត្រូវផ្តោតបន្ថែម",
+        reportTitle: "សេចក្តីសង្ខេបប្រវត្តិសមត្ថភាព",
+        strongPrefix: "ចំណុចខ្លាំងសំខាន់",
+        weakPrefix: "ចំណុចត្រូវបំពេញបន្ថែម",
+        csv: "រក្សាទុក CSV",
+        print: "បោះពុម្ព / PDF",
+        footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        grades: { high: "ខ្ពស់", mid: "មធ្យម", low: "ត្រូវការគាំទ្រ" }
+      },
+      th: {
+        koSubLabel: "แสดงภาษาเกาหลีต้นฉบับกำกับ",
+        badge: "แบบวัดบุคลิกภาพพหุวัฒนธรรมฉบับย่อ · 5 ด้าน 40 ข้อ",
+        title: "แบบสอบถามบุคลิกภาพพหุวัฒนธรรมฉบับย่อ (MPQ-SF · 40 ข้อ)",
+        desc: "แบบประเมินตนเอง 5 ด้าน (ความเห็นอกเห็นใจทางวัฒนธรรม ความเปิดกว้าง ความคิดริเริ่มทางสังคม ความมั่นคงทางอารมณ์ และความยืดหยุ่น ด้านละ 8 ข้อ) ตามกรอบ MPQ",
+        name: "ชื่อ / ชื่อย่อ",
+        namePh: "เช่น มะลิ / ผู้ตอบ-01",
+        nat: "สัญชาติ",
+        natOtherPh: "กรุณาระบุสัญชาติ",
+        stay: "ระยะเวลาตั้งถิ่นฐานในเกาหลี",
+        progress: "ความคืบหน้าการตอบ",
+        scale: ["1. ไม่เห็นด้วยอย่างยิ่ง", "2. ไม่เห็นด้วย", "3. ปานกลาง", "4. เห็นด้วย", "5. เห็นด้วยอย่างยิ่ง"],
+        revChip: "ย้อนคะแนน [R]",
+        missChip: "ยังไม่ตอบ",
+        warnMissing: "ยังมีคำถามที่ยังไม่ได้ตอบ {rem} ข้อ ({ids}) ระบบเลื่อนไปยังคำถามที่ยังไม่ได้ตอบแล้ว",
+        submit: "ดูผลลัพธ์และโปรไฟล์",
+        reset: "ล้างข้อมูลทั้งหมด",
+        resBadge: "รายงานผลการประเมิน",
+        resTitle: "ตารางผลลัพธ์สมรรถนะพหุวัฒนธรรม 5 ด้าน",
+        metaFmt: "ผู้ตอบ: {name} · สัญชาติ: {nat} · ระยะเวลาตั้งถิ่นฐานในเกาหลี: {stay}",
+        anon: "ผู้ตอบไม่ระบุชื่อ",
+        unselected: "ไม่ได้เลือก",
+        thDim: "ด้านบุคลิกภาพ (ด้านละ 8 ข้อ)",
+        thSum: "รวม (/40)",
+        thAvg: "เฉลี่ย (/5.0)",
+        thGrade: "ระดับ",
+        thGuide: "การแปลผลและข้อเสนอแนะ",
+        footLabel: "ผลรวมทั้งหมด (40 ข้อ)",
+        footHigh: "ความสามารถในการยอมรับ สื่อสาร และปรับตัวในบริบทพหุวัฒนธรรมอยู่ในระดับมั่นคงดี",
+        footMid: "มีพื้นฐานการปรับตัวที่ดี ควรเน้นเสริมสร้างในด้านที่คะแนนต่ำกว่า",
+        footLow: "อาจรู้สึกกดดันในสภาพแวดล้อมและความสัมพันธ์ใหม่ ควรได้รับการสนับสนุนอย่างค่อยเป็นค่อยไป",
+        kpiTotal: "คะแนนรวม / ค่าเฉลี่ย (40 ข้อ)",
+        kpiStrong: "ด้านที่โดดเด่นที่สุด",
+        kpiWeak: "ด้านที่ควรให้ความสำคัญ",
+        reportTitle: "สรุปโปรไฟล์โดยรวม",
+        strongPrefix: "จุดแข็งหลัก",
+        weakPrefix: "จุดที่ควรพัฒนาเพิ่ม",
+        csv: "บันทึก CSV",
+        print: "พิมพ์ / บันทึก PDF",
+        footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        grades: { high: "สูง", mid: "ปานกลาง", low: "ควรสนับสนุน" }
+      },
+      lo: {
+        koSubLabel: "ສະແດງພາສາເກົາຫຼີຕົ້ນສະບັບຄຽງຄູ່",
+        badge: "ແບບວັດບຸກຄະລິກກະພາບຫຼາຍວັດທະນະທຳສະບັບຫຍໍ້ · 5 ດ້ານ 40 ຂໍ້",
+        title: "ແບບສອບຖາມບຸກຄະລິກກະພາບຫຼາຍວັດທະນະທຳສະບັບຫຍໍ້ (MPQ-SF · 40 ຂໍ້)",
+        desc: "ແບບປະເມີນຕົນເອງ 5 ດ້ານ (ຄວາມເຂົ້າໃຈເຫັນອົກເຫັນໃຈ ການເປີດກວ້າງ ຄວາມລິເລີ່ມທາງສັງຄົມ ຄວາມໝັ້ນຄົງທາງອາລົມ ແລະ ຄວາມຍືດຫຍຸ່ນ ດ້ານລະ 8 ຂໍ້) ຕາມທິດສະດີ MPQ.",
+        name: "ຊື່ / ຕົວຫຍໍ້",
+        namePh: "ຕົວຢ່າງ: ນ້ອຍ / ຜູ້ຕອບ-01",
+        nat: "ສັນຊາດ",
+        natOtherPh: "ກະລຸນາພິມສັນຊາດ",
+        stay: "ໄລຍະເວລາຕັ້ງຖິ່ນຖານຢູ່ເກົາຫຼີ",
+        progress: "ຄວາມຄືບໜ້າການຕອບ",
+        scale: ["1. ບໍ່ເຫັນດີເລີຍ", "2. ບໍ່ເຫັນດີ", "3. ປານກາງ", "4. ເຫັນດີ", "5. ເຫັນດີຢ່າງຍິ່ງ"],
+        revChip: "ປີ້ນຄະແນນ [R]",
+        missChip: "ຍັງບໍ່ຕອບ",
+        warnMissing: "ຍັງມີຄຳຖາມທີ່ບໍ່ທັນຕອບ {rem} ຂໍ້ ({ids}). ໄດ້ເລື່ອນໄປຫາຄຳຖາມທີ່ຍັງບໍ່ຕອບແລ້ວ.",
+        submit: "ເບິ່ງຜົນ ແລະ ໂປຣໄຟລ໌",
+        reset: "ລ້າງຂໍ້ມູນທັງໝົດ",
+        resBadge: "ລາຍງານຜົນການປະເມີນ",
+        resTitle: "ຕາຕະລາງຜົນຄວາມສາມາດຫຼາຍວັດທະນະທຳ 5 ດ້ານ",
+        metaFmt: "ຜູ້ຕອບ: {name} · ສັນຊາດ: {nat} · ໄລຍະເວລາຕັ້ງຖິ່ນຖານຢູ່ເກົາຫຼີ: {stay}",
+        anon: "ຜູ້ຕອບບໍ່ປະສົງອອກຊື່",
+        unselected: "ບໍ່ໄດ້ເລືອກ",
+        thDim: "ດ້ານບຸກຄະລິກກະພາບ (ດ້ານລະ 8 ຂໍ້)",
+        thSum: "ລວມ (/40)",
+        thAvg: "ສະເລ່ຍ (/5.0)",
+        thGrade: "ລະດັບ",
+        thGuide: "ການຕີຄວາມ ແລະ ຄຳແນະນຳ",
+        footLabel: "ຜົນລວມທັງໝົດ (40 ຂໍ້)",
+        footHigh: "ຄວາມສາມາດໃນການຍອມຮັບ ສື່ສານ ແລະ ປັບຕົວໃນສະພາບແວດລ້ອມຫຼາຍວັດທະນະທຳຢູ່ໃນລະດັບໝັ້ນຄົງດີ.",
+        footMid: "ມີພື້ນຖານການປັບຕົວທີ່ດີ ຄວນເນັ້ນເສີມສ້າງໃນດ້ານທີ່ຄະແນນຕ່ຳກວ່າ.",
+        footLow: "ອາດຮູ້ສຶກກົດດັນໃນສະພາບແວດລ້ອມ ແລະ ຄວາມສຳພັນໃໝ່ ຄວນໄດ້ຮັບການຊ່ວຍເຫຼືອເປັນຂັ້ນຕອນ.",
+        kpiTotal: "ຄະແນນລວມ / ສະເລ່ຍ (40 ຂໍ້)",
+        kpiStrong: "ດ້ານທີ່ໂດດເດັ່ນທີ່ສຸດ",
+        kpiWeak: "ດ້ານທີ່ຄວນເນັ້ນເພີ່ມ",
+        reportTitle: "ສະຫຼຸບໂປຣໄຟລ໌ໂດຍລວມ",
+        strongPrefix: "ຈຸດແຂງຫຼັກ",
+        weakPrefix: "ຈຸດທີ່ຄວນເສີມເຕີມ",
+        csv: "ບັນທຶກ CSV",
+        print: "ພິມ / PDF",
+        footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        grades: { high: "ສູງ", mid: "ປານກາງ", low: "ຄວນສະໜັບສະໜູນ" }
+      },
+      ja: {
+        koSubLabel: "韓国語原文を併記する",
+        badge: "多文化パーソナリティ尺度 短縮版 · 5次元 40項目",
+        title: "多文化パーソナリティ質問紙 — 短縮版 (MPQ-SF · 40項目)",
+        desc: "ファン・デル・ゼーとアウデンホーフェンのMPQ理論に基づく5次元（文化的共感・開放性・社会的イニシアチブ・情緒的安定性・柔軟性、各8項目）の自己診断です。",
+        name: "氏名 / イニシャル",
+        namePh: "例: 佐藤 / 回答者-01",
+        nat: "国籍",
+        natOtherPh: "国籍を入力してください",
+        stay: "韓国定着期間",
+        progress: "回答進捗",
+        scale: ["1. 全くそう思わない", "2. そう思わない", "3. どちらともいえない", "4. そう思う", "5. 非常にそう思う"],
+        revChip: "逆転項目 [R]",
+        missChip: "未回答",
+        warnMissing: "未回答の項目が{rem}件あります（{ids}）。該当の項目へ移動しました。",
+        submit: "結果とプロフィールを見る",
+        reset: "すべてリセット",
+        resBadge: "診断結果レポート",
+        resTitle: "多文化パーソナリティ 5次元コンピテンシー結果表",
+        metaFmt: "回答者: {name} · 国籍: {nat} · 韓国定着期間: {stay}",
+        anon: "匿名回答者",
+        unselected: "未選択",
+        thDim: "パーソナリティ次元（各8項目）",
+        thSum: "合計（/40）",
+        thAvg: "平均（/5.0）",
+        thGrade: "水準",
+        thGuide: "次元別の解釈と実践提案",
+        footLabel: "全体総合（40項目）",
+        footHigh: "多文化場面における受容・対話・調整の力が全体的に安定しています。",
+        footMid: "適応の土台ができており、比較的低い次元を中心とした成長が効果的です。",
+        footLow: "新しい環境や対人関係で心理的負担が大きくなりやすいため、段階的な支援が望まれます。",
+        kpiTotal: "総合計 / 平均（40項目）",
+        kpiStrong: "最も高い強み次元",
+        kpiWeak: "優先的に伸ばす次元",
+        reportTitle: "総合プロフィール要約",
+        strongPrefix: "主な強み",
+        weakPrefix: "伸ばしたいポイント",
+        csv: "CSV保存",
+        print: "印刷 / PDF保存",
+        footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        grades: { high: "高い", mid: "普通", low: "要サポート" }
+      },
+      tl: {
+        koSubLabel: "Ipakita ang orihinal na Korean",
+        badge: "Multicultural Personality Scale Short Form · 5 Dimensyon 40 Aytem",
+        title: "Multicultural Personality Questionnaire — Short Form (MPQ-SF · 40 Aytem)",
+        desc: "Self-assessment sa 5 dimensyon (Cultural Empathy, Open-mindedness, Social Initiative, Emotional Stability, Flexibility — 8 aytem bawat isa) batay sa balangkas ng MPQ.",
+        name: "Pangalan / Inisyal",
+        namePh: "Hal: Maria / Kalahok-01",
+        nat: "Nasyonalidad",
+        natOtherPh: "Ilagay ang nasyonalidad",
+        stay: "Tagal ng Paninirahan sa Korea",
+        progress: "Progreso sa Pagsagot",
+        scale: ["1. Lubos na hindi sumasang-ayon", "2. Hindi sumasang-ayon", "3. Katamtaman", "4. Sumasang-ayon", "5. Lubos na sumasang-ayon"],
+        revChip: "Reverse [R]",
+        missChip: "Walang sagot",
+        warnMissing: "May {rem} aytem pang hindi nasasagutan ({ids}). Inilipat ka sa susunod na walang sagot.",
+        submit: "Tingnan ang Resulta at Profile",
+        reset: "I-reset Lahat",
+        resBadge: "Ulat ng Resulta",
+        resTitle: "Resulta ng 5-Dimension Multicultural Personality",
+        metaFmt: "Kalahok: {name} · Nasyonalidad: {nat} · Tagal sa Korea: {stay}",
+        anon: "Hindi nagpakilala",
+        unselected: "Walang napili",
+        thDim: "Dimensyon (8 aytem bawat isa)",
+        thSum: "Kabuuang Puntos (/40)",
+        thAvg: "Avg (/5.0)",
+        thGrade: "Antas",
+        thGuide: "Paliwanag at Gabay sa Pagsasanay",
+        footLabel: "Kabuuang Buod (40 aytem)",
+        footHigh: "Matatag ang kakayahang tumanggap, makipag-usap, at makibagay sa iba't ibang kultura.",
+        footMid: "May magandang pundasyon ng pag-aangkop; makatutulong ang pagpapalakas sa mas mababang dimensyon.",
+        footLow: "Maaaring mabigat ang bagong kapaligiran at ugnayan; inirerekomenda ang unti-unting gabay.",
+        kpiTotal: "Kabuuang Puntos / Avg (40 aytem)",
+        kpiStrong: "Pinakamalakas na Dimensyon",
+        kpiWeak: "Unahin sa Pagpapaunlad",
+        reportTitle: "Buod ng Profile",
+        strongPrefix: "Pangunahing Kalakasan",
+        weakPrefix: "Bahaging Pagyayamanin",
+        csv: "I-save ang CSV",
+        print: "I-print / PDF",
+        footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        grades: { high: "Mataas", mid: "Katamtaman", low: "Kailangan ng Suporta" }
+      },
+      zh: {
+        koSubLabel: "同时显示韩语原文",
+        badge: "多元文化人格量表简版 · 5维度 40题",
+        title: "多元文化人格问卷 — 简版 (MPQ-SF · 40题)",
+        desc: "基于 van der Zee 与 Oudenhoven 的多元文化人格理论构建的5个维度（文化共情、开放性、社会主动性、情绪稳定性、灵活性，各8题）自评量表。",
+        name: "姓名 / 缩写",
+        namePh: "例如：李明 / 参与者-01",
+        nat: "国籍",
+        natOtherPh: "请输入国籍",
+        stay: "在韩定居时间",
+        progress: "作答进度",
+        scale: ["1. 非常不同意", "2. 不同意", "3. 一般", "4. 同意", "5. 非常同意"],
+        revChip: "反向计分 [R]",
+        missChip: "未作答",
+        warnMissing: "还有 {rem} 道题未作答（{ids}），已为您定位到未作答题目。",
+        submit: "查看结果与画像",
+        reset: "全部重置",
+        resBadge: "测评结果报告",
+        resTitle: "多元文化人格 5维度能力结果表",
+        metaFmt: "参与者：{name} · 国籍：{nat} · 在韩定居时间：{stay}",
+        anon: "匿名参与者",
+        unselected: "未选择",
+        thDim: "人格维度（各8题）",
+        thSum: "合计（/40）",
+        thAvg: "均分（/5.0）",
+        thGrade: "水平",
+        thGuide: "维度解读与行动建议",
+        footLabel: "整体综合（40题）",
+        footHigh: "在多元文化情境中的接纳、沟通与调适能力整体较为稳健。",
+        footMid: "已具备基本适应基础，建议围绕相对较低的维度重点提升。",
+        footLow: "在陌生环境与人际互动中承受较大压力，建议循序渐进地提供支持与辅导。",
+        kpiTotal: "总分 / 均分（40题）",
+        kpiStrong: "最高优势维度",
+        kpiWeak: "优先关注维度",
+        reportTitle: "综合画像摘要",
+        strongPrefix: "核心优势",
+        weakPrefix: "改进重点",
+        csv: "保存 CSV",
+        print: "打印 / 保存 PDF",
+        footer: "MPQ-SF (Multicultural Personality Questionnaire — Short Form · 40 Items)",
+        grades: { high: "较高", mid: "中等", low: "需加强" }
+      }
+    };
 
     const DIMENSIONS = [
       {
         key: "empathy",
-        name: "1. 문화적 공감 (Cultural Empathy)",
-        short: "문화적 공감",
-        caption: "타인의 감정·관점·배경을 세심하게 포착하고 이해하는 힘",
+        short: { ko: "문화적 공감", vi: "Đồng cảm văn hóa", km: "យល់ចិត្តវប្បធម៌", th: "เห็นอกเห็นใจทางวัฒนธรรม", lo: "ເຂົ້າໃຈວັດທະນະທຳ", ja: "文化的共感", tl: "Cultural Empathy", zh: "文化共情" },
+        name: {
+          ko: "1. 문화적 공감 (Cultural Empathy)",
+          vi: "1. Đồng cảm văn hóa (Cultural Empathy)",
+          km: "១. ការយល់ចិត្តវប្បធម៌ (Cultural Empathy)",
+          th: "1. ความเห็นอกเห็นใจทางวัฒนธรรม (Cultural Empathy)",
+          lo: "1. ຄວາມເຂົ້າໃຈເຫັນອົກເຫັນໃຈ (Cultural Empathy)",
+          ja: "1. 文化的共感 (Cultural Empathy)",
+          tl: "1. Cultural Empathy",
+          zh: "1. 文化共情 (Cultural Empathy)"
+        },
+        caption: {
+          ko: "타인의 감정·관점·배경을 세심하게 포착하고 이해하는 힘",
+          vi: "Khả năng nhận biết và thấu hiểu cảm xúc, góc nhìn, bối cảnh của người khác",
+          km: "សមត្ថភាពចាប់អារម្មណ៍ និងយល់ពីអារម្មណ៍ ទស្សនៈ និងប្រវត្តិរបស់អ្នកដទៃ",
+          th: "ความสามารถในการรับรู้และเข้าใจอารมณ์ มุมมอง และบริบทของผู้อื่น",
+          lo: "ຄວາມສາມາດໃນການຮັບຮູ້ ແລະ ເຂົ້າໃຈອາລົມ ມຸມມອງ ແລະ ພື້ນຖານຂອງຜູ້ອື່ນ",
+          ja: "他者の感情・視点・背景を細やかに捉えて理解する力",
+          tl: "Kakayahang unawain ang damdamin, pananaw, at pinagmulan ng iba",
+          zh: "敏锐察觉并理解他人情感、视角与背景的能力"
+        },
         guide: {
-          high: "상대의 감정과 문화적 맥락을 민감하게 읽고 공감하는 힘이 뛰어납니다. 경청·중재·멘토링 역할에서 강점을 발휘합니다.",
-          mid: "일상적인 공감 역량은 갖추었으나, 익숙하지 않은 행동 앞에서는 관점을 넓히는 연습이 더해지면 좋습니다.",
-          low: "상대 입장을 헤아리기보다 내 기준을 우선시하기 쉬운 상태입니다. '왜 그렇게 느꼈을까?'를 묻는 경청 연습을 권합니다."
+          ko: {
+            high: "상대의 감정과 문화적 맥락을 민감하게 읽고 공감하는 힘이 뛰어납니다. 경청·중재·멘토링 역할에서 강점을 발휘합니다.",
+            mid: "일상적인 공감 역량은 갖추었으나, 익숙하지 않은 행동 앞에서는 관점을 넓히는 연습이 더해지면 좋습니다.",
+            low: "상대 입장을 헤아리기보다 내 기준을 우선시하기 쉬운 상태입니다. '왜 그렇게 느꼈을까?'를 묻는 경청 연습을 권합니다."
+          },
+          vi: {
+            high: "Nhạy bén nắm bắt cảm xúc và bối cảnh văn hóa của người khác; phát huy tốt vai trò lắng nghe, kết nối và hỗ trợ.",
+            mid: "Có sự đồng cảm cơ bản nhưng nên mở rộng góc nhìn thêm trước những hành vi chưa quen thuộc.",
+            low: "Dễ ưu tiên góc nhìn của bản thân hơn; nên luyện lắng nghe và đặt câu hỏi để hiểu cảm xúc đối phương."
+          },
+          km: {
+            high: "មានសមត្ថភាពខ្ពស់ក្នុងការយល់ពីអារម្មណ៍ និងបរិបទវប្បធម៌របស់អ្នកដទៃ ល្អសម្រាប់ការស្តាប់ និងជួយណែនាំ។",
+            mid: "មានការយល់ចិត្តជាមូលដ្ឋាន ប៉ុន្តែគួរពង្រីកទស្សនៈបន្ថែមចំពោះទង្វើដែលមិនធ្លាប់ស្គាល់។",
+            low: "ងាយផ្តល់អាទិភាពលើគំនិតខ្លួនឯង គួរហ្វឹកហាត់ស្តាប់ និងស្វែងយល់ពីមូលហេតុអារម្មណ៍អ្នកដទៃ។"
+          },
+          th: {
+            high: "เข้าใจอารมณ์และบริบททางวัฒนธรรมของผู้อื่นได้ดี เหมาะกับการรับฟังและเป็นพี่เลี้ยงให้คำปรึกษา",
+            mid: "มีความเห็นอกเห็นใจในชีวิตประจำวัน แต่ควรฝึกเปิดมุมมองเพิ่มเมื่อเจอพฤติกรรมที่ไม่คุ้นเคย",
+            low: "อาจยึดมุมมองตนเองเป็นหลัก ควรฝึกตั้งคำถามเพื่อรับฟังความรู้สึกของอีกฝ่ายให้มากขึ้น"
+          },
+          lo: {
+            high: "ສາມາດຮັບຮູ້ອາລົມ ແລະ ສະພາບການທາງວັດທະນະທຳຂອງຜູ້ອື່ນໄດ້ດີ ເໝາະສຳລັບການຮັບຟັງ ແລະ ໃຫ້ຄຳແນະນຳ.",
+            mid: "ມີຄວາມເຫັນອົກເຫັນໃຈພື້ນຖານ ແຕ່ຄວນເປີດມຸມມອງເພີ່ມເຕີມເມື່ອພົບພຶດຕິກຳທີ່ບໍ່ຄຸ້ນເຄີຍ.",
+            low: "ມັກຍຶດມຸມມອງຂອງຕົນເອງເປັນຫຼັກ ຄວນຝຶກຖາມເພື່ອເຂົ້າໃຈຄວາມຮູ້ສຶກຂອງອີກຝ່າຍໃຫ້ຫຼາຍຂຶ້ນ."
+          },
+          ja: {
+            high: "相手の感情や文化的背景を敏感に読み取る力が高く、傾聴や橋渡し・サポート役で強みを発揮します。",
+            mid: "日常的な共感力はありますが、慣れない行動に対して視点を広げる練習を加えるとさらに安定します。",
+            low: "相手の立場より自分の基準が先立ちやすい状態です。「なぜそう感じたのか」を聴く練習が役立ちます。"
+          },
+          tl: {
+            high: "Mahusay umunawa sa damdamin at kultura ng iba; angkop sa pakikinig, pag-unawa, at paggabay.",
+            mid: "May pangunahing empatiya ngunit makatutulong ang pagpapalawak ng pananaw sa di-pamilyar na kilos.",
+            low: "Mas nauuna ang sariling pananaw; makatutulong ang pakikinig at pag-unawa sa pinagmulan ng damdamin ng iba."
+          },
+          zh: {
+            high: "能够敏锐体察他人的情绪与文化背景，在倾听、沟通桥梁与同伴支持中优势明显。",
+            mid: "具备日常共情能力，面对不熟悉的行为时若能进一步拓宽视角会更稳健。",
+            low: "容易先从自身标准出发，建议练习倾听并思考对方产生该感受的原因。"
+          }
         }
       },
       {
         key: "openness",
-        name: "2. 개방성 (Open-mindedness)",
-        short: "개방성",
-        caption: "낯선 문화·관습·가치관에 편견 없이 열려 있는 태도",
+        short: { ko: "개방성", vi: "Cởi mở", km: "ភាពបើកចំហ", th: "ความเปิดกว้าง", lo: "ການເປີດກວ້າງ", ja: "開放性", tl: "Open-mindedness", zh: "开放性" },
+        name: {
+          ko: "2. 개방성 (Open-mindedness)",
+          vi: "2. Cởi mở (Open-mindedness)",
+          km: "២. ភាពបើកចំហ (Open-mindedness)",
+          th: "2. ความเปิดกว้าง (Open-mindedness)",
+          lo: "2. ການເປີດກວ້າງ (Open-mindedness)",
+          ja: "2. 開放性 (Open-mindedness)",
+          tl: "2. Open-mindedness",
+          zh: "2. 开放性 (Open-mindedness)"
+        },
+        caption: {
+          ko: "낯선 문화·관습·가치관에 편견 없이 열려 있는 태도",
+          vi: "Thái độ cởi mở, không định kiến trước văn hóa, phong tục và giá trị mới",
+          km: "ឥរិយាបថបើកចំហ គ្មានការរើសអើងចំពោះវប្បធម៌ ទំនៀមទម្លាប់ និងគុណតម្លៃថ្មី",
+          th: "ทัศนคติที่เปิดรับวัฒนธรรม ขนบธรรมเนียม และค่านิยมที่แตกต่างโดยปราศจากอคติ",
+          lo: "ທັດສະນະທີ່ເປີດຮັບວັດທະນະທຳ ຮີດຄອງ ແລະ ຄ່ານິຍົມທີ່ແຕກຕ່າງໂດຍບໍ່ມີອະຄະຕິ",
+          ja: "異なる文化・習慣・価値観に対して偏見なく開かれた姿勢",
+          tl: "Pagiging bukas at walang panghuhusga sa ibang kultura at paniniwala",
+          zh: "对不同文化、习俗与价值观保持无偏见且开放的态度"
+        },
         guide: {
-          high: "다양한 생활 방식과 가치관에 열린 태도를 지니고 있으며, 다름을 배움의 기회로 전환합니다.",
-          mid: "기본적인 수용성은 있으나 일부 전통·관습이나 가치관 차이에서는 조심스러운 편입니다.",
-          low: "익숙한 기준과 방식에 머무르기 쉬운 시기입니다. 편견을 점검하고 서로의 문화를 나눌 안전한 접점을 넓혀 보세요."
+          ko: {
+            high: "다양한 생활 방식과 가치관에 열린 태도를 지니고 있으며, 다름을 배움의 기회로 전환합니다.",
+            mid: "기본적인 수용성은 있으나 일부 전통·관습이나 가치관 차이에서는 조심스러운 편입니다.",
+            low: "익숙한 기준과 방식에 머무르기 쉬운 시기입니다. 서로의 문화를 나눌 안전한 접점을 넓혀 보세요."
+          },
+          vi: {
+            high: "Cởi mở với nhiều lối sống và giá trị khác nhau; biến sự khác biệt thành cơ hội học hỏi.",
+            mid: "Có sự tiếp nhận cơ bản nhưng còn dè dặt với một số phong tục hoặc quan điểm khác biệt.",
+            low: "Dễ giữ thói quen cũ; nên mở rộng các buổi chia sẻ văn hóa thân thiện và gần gũi."
+          },
+          km: {
+            high: "បើកចំហចំពោះរបៀបរស់នៅ និងគុណតម្លៃផ្សេងៗ ហើយប្រែក្លាយភាពខុសគ្នាជាការរៀនសូត្រ។",
+            mid: "មានការទទួលយកជាមូលដ្ឋាន ប៉ុន្តែនៅប្រុងប្រយ័ត្នចំពោះទំនៀមទម្លាប់ ឬទស្សនៈខ្លះ។",
+            low: "ងាយរក្សាទម្លាប់ចាស់ គួរបង្កើតឱកាសចែករំលែកវប្បធម៌គ្នាទៅវិញទៅមកដោយសុវត្ថិភាព។"
+          },
+          th: {
+            high: "เปิดรับวิถีชีวิตและค่านิยมที่หลากหลาย และมองความแตกต่างเป็นโอกาสในการเรียนรู้",
+            mid: "มีความพร้อมรับฟังในระดับหนึ่ง แต่ยังระมัดระวังในบางธรรมเนียมหรือมุมมองที่ต่างกัน",
+            low: "มักยึดตามความเคยชินเดิม ควรเพิ่มพื้นที่แลกเปลี่ยนวัฒนธรรมอย่างเป็นกันเอง"
+          },
+          lo: {
+            high: "ເປີດຮັບວິຖີຊີວິດ ແລະ ຄ່ານິຍົມທີ່ຫຼາກຫຼາຍ ແລະ ເຫັນຄວາມແຕກຕ່າງເປັນໂອກາດຮຽນຮູ້.",
+            mid: "ມີການຍອມຮັບພື້ນຖານ ແຕ່ຍັງລະມັດລະວັງໃນບາງຮີດຄອງ ຫຼື ມຸມມອງທີ່ແຕກຕ່າງ.",
+            low: "ມັກຍຶດຕາມຄວາມຄຸ້ນເຄີຍເດີມ ຄວນເພີ່ມໂອກາດແລກປ່ຽນວັດທະນະທຳແບບສະບາຍໆ."
+          },
+          ja: {
+            high: "多様な生活様式や価値観に開かれた姿勢があり、違いを学びの機会として活かせます。",
+            mid: "基本的な受容力はありますが、一部の習慣や価値観の違いには慎重な傾向があります。",
+            low: "慣れ親しんだ基準に留まりやすい時期です。無理なく文化を分かち合う場を増やしてみてください。"
+          },
+          tl: {
+            high: "Bukas sa iba't ibang pamumuhay at pananaw; ginagawang pagkatuto ang pagkakaiba.",
+            mid: "May pangunahing pagtanggap ngunit maingat sa ilang tradisyon o magkakaibang paniniwala.",
+            low: "Madaling manatili sa nakasanayan; makatutulong ang magiliw na palitan ng kultura."
+          },
+          zh: {
+            high: "对多元生活方式与价值观持开放态度，善于把差异转化为学习机会。",
+            mid: "具备基本接纳度，但在部分习俗或观念差异上仍较为谨慎。",
+            low: "较易停留在熟悉习惯中，建议多参与轻松安全的跨文化交流活动。"
+          }
         }
       },
       {
         key: "initiative",
-        name: "3. 사회적 주도성 (Social Initiative)",
-        short: "사회적 주도성",
-        caption: "새로운 관계와 모임, 소통 기회에 주저하지 않고 먼저 다가가는 적극성",
+        short: { ko: "사회적 주도성", vi: "Chủ động xã hội", km: "ភាពម្ចាស់ការសង្គម", th: "ความคิดริเริ่มทางสังคม", lo: "ຄວາມລິເລີ່ມທາງສັງຄົມ", ja: "社会的イニシアチブ", tl: "Social Initiative", zh: "社会主动性" },
+        name: {
+          ko: "3. 사회적 주도성 (Social Initiative)",
+          vi: "3. Chủ động xã hội (Social Initiative)",
+          km: "៣. ភាពម្ចាស់ការសង្គម (Social Initiative)",
+          th: "3. ความคิดริเริ่มทางสังคม (Social Initiative)",
+          lo: "3. ຄວາມລິເລີ່ມທາງສັງຄົມ (Social Initiative)",
+          ja: "3. 社会的イニシアチブ (Social Initiative)",
+          tl: "3. Social Initiative",
+          zh: "3. 社会主动性 (Social Initiative)"
+        },
+        caption: {
+          ko: "새로운 관계와 모임, 소통 기회에 주저하지 않고 먼저 다가가는 적극성",
+          vi: "Sự chủ động kết nối, tham gia nhóm mới và mở lời giao tiếp",
+          km: "ភាពសកម្មក្នុងការចូលរួមក្រុមថ្មី និងចាប់ផ្តើមទំនាក់ទំនងដោយមិនរារែក",
+          th: "ความกระตือรือร้นในการเข้าสังคม เริ่มทักทาย และสร้างโอกาสการสื่อสารใหม่ๆ",
+          lo: "ຄວາມກະຕືລືລົ້ນໃນການເຂົ້າສັງຄົມ ເລີ່ມທັກທາຍ ແລະ ສ້າງໂອກາດສື່ສານໃໝ່ໆ.",
+          ja: "新しい関係や集まり、対話の機会に臆せず自ら踏み出す積極性",
+          tl: "Pagiging maagap sa pakikipag-ugnayan at pagsali sa bagong grupo",
+          zh: "在结识新朋友、参与团体与开启沟通时主动出击的积极性"
+        },
         guide: {
-          high: "낯선 자리나 관계 형성에서도 능동적으로 다가가며, 소통의 물꼬를 트는 추진력이 강합니다.",
-          mid: "관심과 의지는 있으나 분위기에 따라 신중해지는 편으로, 소규모 모임이나 반구조화된 활동에서 편하게 발휘됩니다.",
-          low: "새로운 관계나 모임 앞에서 위축되기 쉬운 상태입니다. 작은 인사나 소수 인원과의 대화부터 부담 없이 시작해 보세요."
+          ko: {
+            high: "낯선 자리나 관계 형성에서도 능동적으로 다가가며, 소통의 물꼬를 트는 추진력이 강합니다.",
+            mid: "관심과 의지는 있으나 분위기에 따라 신중해지는 편으로, 소규모 모임에서 편하게 발휘됩니다.",
+            low: "새로운 관계나 모임 앞에서 위축되기 쉬운 상태입니다. 작은 인사나 소수 인원과의 대화부터 시작해 보세요."
+          },
+          vi: {
+            high: "Chủ động kết nối trong môi trường mới và tạo không khí cởi mở khi giao tiếp.",
+            mid: "Có mong muốn tham gia nhưng còn thận trọng tùy không khí; phù hợp với nhóm nhỏ.",
+            low: "Dễ rụt rè trước người lạ; nên bắt đầu từ lời chào đơn giản hoặc trò chuyện nhóm nhỏ."
+          },
+          km: {
+            high: "សកម្មក្នុងការបង្កើតទំនាក់ទំនងថ្មី និងជំរុញការសន្ទនាក្នុងបរិយាកាសផ្សេងៗ។",
+            mid: "មានបំណងចូលរួម ប៉ុន្តែប្រុងប្រយ័ត្នតាមបរិយាកាស ងាយស្រួលជាងក្នុងក្រុមតូច។",
+            low: "ងាយរួញរាពេលជួបមនុស្សថ្មី គួរចាប់ផ្តើមពីការសួរសុខទុក្ខខ្លីៗ ឬជជែកជាក្រុមតូច។"
+          },
+          th: {
+            high: "กล้าเริ่มต้นพูดคุยและสร้างความสัมพันธ์ใหม่ๆ รวมถึงช่วยเปิดบทสนทนาในกลุ่มได้ดี",
+            mid: "มีความสนใจแต่ขึ้นอยู่กับบรรยากาศ เหมาะกับการเริ่มจากกลุ่มขนาดเล็กที่อบอุ่น",
+            low: "อาจประหม่าเมื่อต้องเข้าสังคมใหม่ ควรเริ่มจากการทักทายเล็กๆ น้อยๆ หรือมีเพื่อนร่วมไปด้วย"
+          },
+          lo: {
+            high: "ກ້າເລີ່ມທັກທາຍ ແລະ ສ້າງສາຍພົວພັນໃໝ່ໆ ພ້ອມທັງຊ່ວຍເປີດການສົນທະນາໃນກຸ່ມໄດ້ດີ.",
+            mid: "ມີຄວາມສົນໃຈແຕ່ຂຶ້ນກັບບັນຍາກາດ ເໝາະກັບການເລີ່ມຈາກກຸ່ມນ້ອຍໆທີ່ອົບອຸ່ນ.",
+            low: "ອາດປະໝ່າເມື່ອເຂົ້າສັງຄົມໃໝ່ ຄວນເລີ່ມຈາກການທັກທາຍສັ້ນໆ ຫຼື ມີໝູ່ໄປນຳ."
+          },
+          ja: {
+            high: "新しい場や人間関係でも自ら働きかけ、対話のきっかけをつくる推進力があります。",
+            mid: "意欲はありますが雰囲気によって慎重になる傾向があり、少人数の場だと力を発揮しやすくなります。",
+            low: "新しい関係や集まりの前で控えめになりやすい状態です。短い挨拶や少人数での会話から始めてみてください。"
+          },
+          tl: {
+            high: "Maagap sa pakikipagkilala at pagbubukas ng usapan sa bagong kapaligiran.",
+            mid: "May interes ngunit maingat depende sa sitwasyon; mas komportable sa maliliit na grupo.",
+            low: "Madaling mahiya sa bagong grupo; makatutulong ang simpleng pagbati o maliliit na pag-uusap."
+          },
+          zh: {
+            high: "在新环境与人际交往中主动性强，善于打开沟通局面。",
+            mid: "有参与意愿但会视氛围而定，在小型活动中往往更容易自然发挥。",
+            low: "面对陌生场合或新关系时较易拘谨，建议从简单问候或小范围交流开始。"
+          }
         }
       },
       {
         key: "stability",
-        name: "4. 정서적 안정성 (Emotional Stability)",
-        short: "정서적 안정성",
-        caption: "낯선 환경, 언어 장벽, 갈등이나 스트레스 상황에서도 평정심을 유지하는 힘",
+        short: { ko: "정서적 안정성", vi: "Ổn định cảm xúc", km: "ស្ថិរភាពផ្លូវចិត្ត", th: "ความมั่นคงทางอารมณ์", lo: "ຄວາມໝັ້ນຄົງທາງອາລົມ", ja: "情緒的安定性", tl: "Emotional Stability", zh: "情绪稳定性" },
+        name: {
+          ko: "4. 정서적 안정성 (Emotional Stability)",
+          vi: "4. Ổn định cảm xúc (Emotional Stability)",
+          km: "៤. ស្ថិរភាពផ្លូវចិត្ត (Emotional Stability)",
+          th: "4. ความมั่นคงทางอารมณ์ (Emotional Stability)",
+          lo: "4. ຄວາມໝັ້ນຄົງທາງອາລົມ (Emotional Stability)",
+          ja: "4. 情緒的安定性 (Emotional Stability)",
+          tl: "4. Emotional Stability",
+          zh: "4. 情绪稳定性 (Emotional Stability)"
+        },
+        caption: {
+          ko: "낯선 환경, 언어 장벽, 갈등이나 스트레스 상황에서도 평정심을 유지하는 힘",
+          vi: "Khả năng giữ bình tĩnh trước môi trường lạ, rào cản ngôn ngữ và căng thẳng",
+          km: "សមត្ថភាពរក្សាភាពស្ងប់ស្ងាត់ពេលជួបបរិយាកាសថ្មី ឧបសគ្គភាសា ឬភាពតានតឹង",
+          th: "ความสามารถในการรักษาความสงบนิ่งเมื่อเผชิญสิ่งใหม่ อุปสรรคทางภาษา หรือความเครียด",
+          lo: "ຄວາມສາມາດໃນການຮັກສາຄວາມສະຫງົບ ເມື່ອພົບສິ່ງໃໝ່ ອຸປະສັກທາງພາສາ ຫຼື ຄວາມຄຽດ.",
+          ja: "慣れない環境や言語の壁、ストレス・葛藤場面でも平常心を保つ力",
+          tl: "Kakayahang manatiling kalmado sa gitna ng bagong sitwasyon, hadlang sa wika, o stress",
+          zh: "在陌生环境、语言障碍或冲突压力下保持沉着与情绪平稳的能力"
+        },
         guide: {
-          high: "문화적 긴장이나 오해가 생겨도 쉽게 흔들리지 않고 차분하게 상황을 다룹니다.",
-          mid: "평소에는 안정적이지만 예기치 못한 갈등이나 언어적 압박이 커질 때 긴장이 올라올 수 있습니다.",
-          low: "낯선 상황과 갈등에서 불안이나 피로감을 크게 느끼기 쉬운 상태입니다. 심리적 안전망과 스트레스 회복 루틴을 우선 챙기세요."
+          ko: {
+            high: "문화적 긴장이나 오해가 생겨도 쉽게 흔들리지 않고 차분하게 상황을 다룹니다.",
+            mid: "평소에는 안정적이지만 예기치 못한 갈등이나 언어적 압박이 커질 때 긴장이 올라올 수 있습니다.",
+            low: "낯선 상황과 갈등에서 불안이나 피로감을 크게 느끼기 쉬운 상태입니다. 심리적 안전망과 휴식 루틴을 챙기세요."
+          },
+          vi: {
+            high: "Giữ được sự bình tĩnh và xử lý ôn hòa ngay cả khi có hiểu lầm hay căng thẳng.",
+            mid: "Thường ổn định nhưng dễ căng thẳng hơn khi gặp bất đồng hoặc áp lực ngôn ngữ lớn.",
+            low: "Dễ lo âu hoặc mệt mỏi khi gặp tình huống mới; cần điểm tựa tinh thần và cách thư giãn phù hợp."
+          },
+          km: {
+            high: "រក្សាភាពស្ងប់ស្ងាត់ និងដោះស្រាយបានល្អ ទោះមានការយល់ច្រឡំ ឬភាពតានតឹង។",
+            mid: "ជាទូទៅមានស្ថិរភាព ប៉ុន្តែអាចតានតឹងពេលមានជម្លោះ ឬសម្ពាធផ្នែកភាសា។",
+            low: "ងាយថប់បារម្ភ ឬនឿយហត់ក្នុងស្ថានភាពថ្មី គួរមានការគាំទ្រផ្លូវចិត្ត និងពេលសម្រាកសមរម្យ។"
+          },
+          th: {
+            high: "รับมือกับความเข้าใจผิดหรือความกดดันทางวัฒนธรรมได้อย่างใจเย็นและมั่นคงดี",
+            mid: "โดยทั่วไปสงบนิ่ง แต่เมื่อเกิดความขัดแย้งหรือแรงกดดันด้านภาษาอาจรู้สึกตึงเครียดขึ้นได้",
+            low: "มักกังวลหรือล้าได้ง่ายเมื่อเจอสถานการณ์ใหม่ ควรหาแนวทางผ่อนคลายและเครือข่ายที่ไว้วางใจได้"
+          },
+          lo: {
+            high: "ຮັບມືກັບຄວາມເຂົ້າໃຈຜິດ ຫຼື ຄວາມກົດດັນທາງວັດທະນະທຳໄດ້ຢ່າງໃຈເຢັນ ແລະ ໝັ້ນຄົງດີ.",
+            mid: "ໂດຍທົ່ວໄປສະຫງົບດີ ແຕ່ເມື່ອເກີດຄວາມຂັດແຍ້ງ ຫຼື ຄວາມກົດດັນດ້ານພາສາອາດຮູ້ສຶກຕຶງຄຽດຂຶ້ນໄດ້.",
+            low: "ມັກກັງວົນ ຫຼື ອິດເມື່ອງ່າຍເມື່ອພົບສະຖານະການໃໝ່ ຄວນມີວິທີຜ່ອນຄາຍ ແລະ ຜູ້ຮັບຟັງທີ່ໄວ້ວາງໃຈໄດ້."
+          },
+          ja: {
+            high: "誤解や文化的緊張が起きても大きく揺れず、落ち着いて対応できる力があります。",
+            mid: "普段は安定していますが、予期せぬ対立や言語面の負担が強まると緊張が高まることがあります。",
+            low: "慣れない場面や葛藤で不安や疲労を感じやすい状態です。安心できる居場所とリフレッシュ習慣を整えましょう。"
+          },
+          tl: {
+            high: "Kalmado at mahinahon kahit may hindi pagkakaunawaan o tensyon sa bagong kapaligiran.",
+            mid: "Karaniwang matatag ngunit maaaring kabahan kapag may alitan o mabigat na usapan.",
+            low: "Madaling mapagod o mabahala sa bagong sitwasyon; makatutulong ang pahinga at suportang emosyonal."
+          },
+          zh: {
+            high: "即使遇到误解或文化摩擦，也能保持镇定并平稳应对。",
+            mid: "日常较为稳重，但在突发冲突或语言压力增大时可能出现紧张感。",
+            low: "面对陌生情境与冲突时较易感到焦虑或疲惫，建议建立情绪舒缓方式与可靠支持网络。"
+          }
         }
       },
       {
         key: "flexibility",
-        name: "5. 유연성 (Flexibility)",
-        short: "유연성",
-        caption: "예상치 못한 상황이나 규칙·방식의 변화에 경직되지 않고 전략을 바꾸는 능력",
+        short: { ko: "유연성", vi: "Linh hoạt", km: "ភាពបត់បែន", th: "ความยืดหยุ่น", lo: "ຄວາມຍືດຫຍຸ່ນ", ja: "柔軟性", tl: "Flexibility", zh: "灵活性" },
+        name: {
+          ko: "5. 유연성 (Flexibility)",
+          vi: "5. Linh hoạt (Flexibility)",
+          km: "៥. ភាពបត់បែន (Flexibility)",
+          th: "5. ความยืดหยุ่น (Flexibility)",
+          lo: "5. ຄວາມຍືດຫຍຸ່ນ (Flexibility)",
+          ja: "5. 柔軟性 (Flexibility)",
+          tl: "5. Flexibility",
+          zh: "5. 灵活性 (Flexibility)"
+        },
+        caption: {
+          ko: "예상치 못한 상황이나 규칙·방식의 변화에 경직되지 않고 전략을 바꾸는 능력",
+          vi: "Khả năng điều chỉnh kế hoạch và cách làm khi hoàn cảnh hoặc quy tắc thay đổi",
+          km: "សមត្ថភាពកែសម្រួលផែនការ និងវិធីសាស្ត្រពេលស្ថានភាព ឬច្បាប់ផ្លាស់ប្តូរ",
+          th: "ความสามารถในการปรับเปลี่ยนแผนและวิธีทำงานเมื่อสถานการณ์หรือกติกาเปลี่ยนแปลง",
+          lo: "ຄວາມສາມາດໃນການປັບປ່ຽນແຜນການ ແລະ ວິທີການ ເມື່ອສະຖານະການ ຫຼື ກົດລະບຽບປ່ຽນແປງ.",
+          ja: "予期せぬ状況やルール・方法の変化に固執せず、やり方を柔軟に変える力",
+          tl: "Kakayahang baguhin ang paraan o plano kapag nagbabago ang sitwasyon",
+          zh: "在环境、规则或条件变化时不固守旧法、灵活调整策略的能力"
+        },
         guide: {
-          high: "환경과 조건이 달라져도 계획과 방식을 유연하게 조정하며 현실적인 해법을 잘 찾습니다.",
-          mid: "상황 변화에 적응할 수 있으나, 갑작스러운 규칙 변경이나 모호한 상황에서는 시간이 조금 필요할 수 있습니다.",
-          low: "정해진 틀이나 익숙한 절차가 바뀔 때 답답함을 느끼기 쉬운 상태입니다. 대안 시나리오를 미리 하나씩 준비해 보면 좋습니다."
+          ko: {
+            high: "환경과 조건이 달라져도 계획과 방식을 유연하게 조정하며 현실적인 해법을 잘 찾습니다.",
+            mid: "상황 변화에 적응할 수 있으나, 갑작스러운 규칙 변경이나 모호한 상황에서는 시간이 조금 필요할 수 있습니다.",
+            low: "정해진 틀이나 익숙한 절차가 바뀔 때 답답함을 느끼기 쉬운 상태입니다. 대안 방식을 미리 하나씩 준비해 보세요."
+          },
+          vi: {
+            high: "Nhanh chóng điều chỉnh cách làm khi điều kiện thay đổi và tìm giải pháp thực tế.",
+            mid: "Có thể thích nghi nhưng cần thêm thời gian khi thay đổi đột ngột hoặc thông tin chưa rõ ràng.",
+            low: "Dễ cảm thấy bức bối khi kế hoạch đổi khác; nên chuẩn bị sẵn một vài phương án dự phòng."
+          },
+          km: {
+            high: "ងាយកែសម្រួលវិធីសាស្ត្រតាមស្ថានភាពថ្មី និងស្វែងរកដំណោះស្រាយជាក់ស្តែងបានល្អ។",
+            mid: "អាចសម្របខ្លួនបាន ប៉ុន្តែត្រូវការពេលបន្ថែមពេលមានការផ្លាស់ប្តូរភ្លាមៗ ឬមិនទាន់ច្បាស់លាស់។",
+            low: "ងាយមានអារម្មណ៍តានតឹងពេលផែនការផ្លាស់ប្តូរ គួរត្រៀមវិធីជំនួសទុកជាមុនខ្លះៗ។"
+          },
+          th: {
+            high: "ปรับเปลี่ยนแนวทางได้คล่องแคล่วเมื่อบริบทเปลี่ยน และหาทางออกที่ใช้งานได้จริงได้ดี",
+            mid: "ปรับตัวได้เมื่อสถานการณ์เปลี่ยน แต่หากเปลี่ยนกะทันหันหรือยังไม่ชัดเจนอาจต้องใช้เวลาเพิ่มอีกนิด",
+            low: "อาจรู้สึกอึดอัดเมื่อแผนหรือขั้นตอนเปลี่ยน ควรเตรียมทางเลือกสำรองไว้ล่วงหน้า"
+          },
+          lo: {
+            high: "ປັບປ່ຽນວິທີການໄດ້ຄ່ອງແຄ້ວເມື່ອສະພາບປ່ຽນ ແລະ ຊອກຫາທາງອອກທີ່ໃຊ້ໄດ້ຈິງດີ.",
+            mid: "ປັບຕົວໄດ້ແຕ່ອາດຕ້ອງໃຊ້ເວລາເພີ່ມ ເມື່ອປ່ຽນແປງກະທັນຫັນ ຫຼື ຍັງບໍ່ຊັດເຈນ.",
+            low: "ອາດຮູ້ສຶກອຶດອັດເມື່ອແຜນການປ່ຽນ ຄວນກຽມທາງເລືອກສຳຮອງໄວ້ລ່ວງໜ້າ."
+          },
+          ja: {
+            high: "状況や条件が変わってもやり方を柔軟に調整し、現実的な解決策を見つけやすいです。",
+            mid: "変化に対応できますが、急なルール変更や曖昧な状況では慣れるまでに少し時間がかかることがあります。",
+            low: "決まった手順や計画が変わると負担を感じやすい状態です。代替案をいくつか用意しておくと安心です。"
+          },
+          tl: {
+            high: "Madaling umangkop sa bagong paraan at nakakahanap ng praktikal na solusyon kapag nagbabago ang sitwasyon.",
+            mid: "Nakakaangkop ngunit maaaring mangailangan ng dagdag na oras sa biglaang pagbabago.",
+            low: "Maaaring makaramdam ng pagkabahala kapag nagbago ang plano; makatutulong ang pagkakaroon ng alternatibo."
+          },
+          zh: {
+            high: "面对条件或规则变化能够灵活调整做法，善于寻找切实可行的方案。",
+            mid: "能够适应变化，但在突发变动或信息尚不明确时可能需要多一点缓冲时间。",
+            low: "当既定流程或计划被打破时较易感到困扰，建议提前准备备选方案。"
+          }
         }
       }
     ];
 
     const QUESTIONS = [
       // 1. 문화적 공감 (Q1~Q8)
-      { id: 1, dim: "empathy", rev: false, text: "나는 상대가 처한 문화적 배경과 상황을 고려해 마음을 이해하려 한다." },
-      { id: 2, dim: "empathy", rev: false, text: "나는 말로 직접 표현하지 않아도 상대의 표정이나 분위기에서 감정을 잘 알아차린다." },
-      { id: 3, dim: "empathy", rev: false, text: "나는 나와 다른 삶의 경험을 가진 사람의 고민도 진심으로 공감할 수 있다." },
-      { id: 4, dim: "empathy", rev: false, text: "나는 타인의 입장에서 생각해보며 왜 그런 반응을 보였는지 헤아려 본다." },
-      { id: 5, dim: "empathy", rev: false, text: "나는 문화 차이로 어려움을 겪는 사람의 마음을 따뜻하게 받아줄 수 있다." },
-      { id: 6, dim: "empathy", rev: true,  text: "나는 나와 다른 배경을 가진 사람의 속마음을 이해하려 애쓰지 않는 편이다." },
-      { id: 7, dim: "empathy", rev: true,  text: "나는 다른 사람의 감정이나 입장을 살피기보다 내 생각부터 앞세우게 된다." },
-      { id: 8, dim: "empathy", rev: true,  text: "나는 낯선 문화권 사람의 행동이 이해되지 않을 때 무관심하게 넘겨버린다." },
+      { id: 1, dim: "empathy", rev: false, ko: "나는 상대가 처한 문화적 배경과 상황을 고려해 마음을 이해하려 한다.", vi: "Tôi cố gắng hiểu tấm lòng người khác bằng cách cân nhắc bối cảnh văn hóa và hoàn cảnh của họ.", km: "ខ្ញុំព្យាយាមយល់ពីចិត្តអ្នកដទៃ ដោយគិតពីប្រវត្តិវប្បធម៌ និងស្ថានភាពរបស់ពួកគេ។", th: "ฉันพยายามเข้าใจความรู้สึกของผู้อื่นโดยคำนึงถึงภูมิหลังทางวัฒนธรรมและสถานการณ์ของพวกเขา", lo: "ຂ້ອຍພະຍາຍາມເຂົ້າໃຈຄວາມຮູ້ສຶກຂອງຜູ້ອື່ນ ໂດຍຄຳນຶງເຖິງພື້ນຖານວັດທະນະທຳ ແລະ ສະພາບການຂອງເຂົາ.", ja: "相手の文化的背景や状況を考えて、気持ちを理解しようとしている。", tl: "Sinisikap kong unawain ang damdamin ng iba ayon sa kanilang kultura at sitwasyon.", zh: "我会结合对方所处的文化背景与处境去理解他们的心情。" },
+      { id: 2, dim: "empathy", rev: false, ko: "나는 말로 직접 표현하지 않아도 상대의 표정이나 분위기에서 감정을 잘 알아차린다.", vi: "Ngay cả khi không nói ra lời, tôi vẫn dễ nhận ra cảm xúc của người khác qua nét mặt và không khí.", km: "ទោះបីមិននិយាយចេញមកក៏ដោយ ក៏ខ្ញុំងាយដឹងពីអារម្មណ៍អ្នកដទៃតាមទឹកមុខ និងបរិយាកាស។", th: "แม้ไม่พูดออกมาตรงๆ ฉันก็สังเกตอารมณ์ของอีกฝ่ายได้จากสีหน้าและบรรยากาศ", lo: "ເຖິງບໍ່ເວົ້າອອກມາກົງໆ ຂ້ອຍກໍສັງເກດອາລົມຂອງອີກຝ່າຍໄດ້ຈາກສີໜ້າ ແລະ ບັນຍາກາດ.", ja: "言葉で直接言われなくても、相手の表情や雰囲気から感情に気づきやすい。", tl: "Kahit hindi direktang sinasabi, napapansin ko ang damdamin ng iba sa mukha at atmosfera.", zh: "即使不直接说出口，我也能从对方的表情和氛围中察觉情绪。" },
+      { id: 3, dim: "empathy", rev: false, ko: "나는 나와 다른 삶의 경험을 가진 사람의 고민도 진심으로 공감할 수 있다.", vi: "Tôi có thể đồng cảm chân thành với trăn trở của những người có trải nghiệm sống khác mình.", km: "ខ្ញុំអាចយល់ចិត្តដោយស្មោះចំពោះក្តីកង្វល់របស់អ្នកដែលមានបទពិសោធន៍ជីវិតខុសពីខ្ញុំ។", th: "ฉันสามารถเข้าใจและเห็นใจความกังวลของผู้ที่มีประสบการณ์ชีวิตต่างจากฉันได้อย่างจริงใจ", lo: "ຂ້ອຍສາມາດເຂົ້າໃຈ ແລະ ເຫັນໃຈຄວາມກັງວົນຂອງຜູ້ທີ່ມີປະສົບການຊີວິດຕ່າງຈາກຂ້ອຍຢ່າງຈິງໃຈ.", ja: "自分と異なる人生経験を持つ人の悩みにも、心から共感できる。", tl: "Taos-puso akong nakikiramay sa pinagdadaanan ng may ibang karanasan sa buhay.", zh: "我能真诚地共情与我拥有不同生活经历之人的困扰。" },
+      { id: 4, dim: "empathy", rev: false, ko: "나는 타인의 입장에서 생각해보며 왜 그런 반응을 보였는지 헤아려 본다.", vi: "Tôi đặt mình vào vị trí của người khác để suy nghĩ xem tại sao họ lại phản ứng như vậy.", km: "ខ្ញុំដាក់ខ្លួនក្នុងស្ថានភាពអ្នកដទៃ ដើម្បីគិតថាហេតុអ្វីបានជាពួកគេមានប្រតិកម្មបែបនោះ។", th: "ฉันลองคิดในมุมของผู้อื่นเพื่อทำความเข้าใจว่าเหตุใดพวกเขาจึงตอบสนองเช่นนั้น", lo: "ຂ້ອຍລອງຄິດໃນມຸມຂອງຜູ້ອື່ນ ເພື່ອທຳຄວາມເຂົ້າໃຈວ່າເປັນຫຍັງເຂົາຈຶ່ງຕອບສະໜອງແບບນັ້ນ.", ja: "相手の立場に立って考え、なぜそのような反応をしたのかを推し量る。", tl: "Inilalagay ko ang sarili sa kalagayan ng iba upang unawain kung bakit ganoon ang tugon nila.", zh: "我会站在他人的角度思考，体谅对方为何做出那样的反应。" },
+      { id: 5, dim: "empathy", rev: false, ko: "나는 문화 차이로 어려움을 겪는 사람의 마음을 따뜻하게 받아줄 수 있다.", vi: "Tôi có thể đón nhận một cách ấm áp tấm lòng của người gặp khó khăn do khác biệt văn hóa.", km: "ខ្ញុំអាចទទួលយកដោយកក់ក្តៅនូវចិត្តអ្នកដែលជួបការលំបាកដោយសារភាពខុសគ្នានៃវប្បធម៌។", th: "ฉันสามารถรับฟังและปลอบโยนผู้ที่เผชิญความยากลำบากจากความแตกต่างทางวัฒนธรรมได้อย่างอบอุ่น", lo: "ຂ້ອຍສາມາດຮັບຟັງ ແລະ ໃຫ້ກຳລັງໃຈຜູ້ທີ່ພົບຄວາມຫຍຸ້ງຍາກຈາກຄວາມແຕກຕ່າງທາງວັດທະນະທຳຢ່າງອົບອຸ່ນ.", ja: "文化の違いで困難を抱える人の気持ちを、温かく受け止めることができる。", tl: "May kakayahan akong tanggapin nang may malasakit ang nahihirapan dahil sa kaibahan ng kultura.", zh: "我能够温暖地接纳因文化差异而面临困扰的人。" },
+      { id: 6, dim: "empathy", rev: true,  ko: "나는 나와 다른 배경을 가진 사람의 속마음을 이해하려 애쓰지 않는 편이다.", vi: "Tôi thường không cố gắng hiểu suy nghĩ bên trong của người có xuất thân khác mình.", km: "ខ្ញុំជាទូទៅមិនសូវព្យាយាមយល់ពីចិត្តគំនិតរបស់អ្នកដែលមានប្រវត្តិខុសពីខ្ញុំទេ។", th: "ฉันมักไม่ค่อยพยายามทำความเข้าใจความรู้สึกที่แท้จริงของผู้ที่มีภูมิหลังต่างจากฉัน", lo: "ຂ້ອຍມັກບໍ່ຄ່ອຍພະຍາຍາມທຳຄວາມເຂົ້າໃຈຄວາມຮູ້ສຶກທີ່ແທ້ຈິງຂອງຜູ້ທີ່ມີພື້ນຖານຕ່າງຈາກຂ້ອຍ.", ja: "自分と異なる背景を持つ人の本音を理解しようと努めない方だ。", tl: "Madalas hindi ako nagsisikap unawain ang saloobin ng may ibang pinagmulan.", zh: "对于与我背景不同的人，我往往不刻意去理解他们的内心想法。" },
+      { id: 7, dim: "empathy", rev: true,  ko: "나는 다른 사람의 감정이나 입장을 살피기보다 내 생각부터 앞세우게 된다.", vi: "Tôi thường đưa suy nghĩ của mình lên trước thay vì để ý cảm xúc hay lập trường của người khác.", km: "ខ្ញុំតែងតែដាក់គំនិតខ្លួនឯងមុន ជាជាងពិនិត្យមើលអារម្មណ៍ ឬជំហររបស់អ្នកដទៃ។", th: "ฉันมักคิดถึงความคิดของตนเองก่อน มากกว่าที่จะสังเกตอารมณ์หรือมุมมองของผู้อื่น", lo: "ຂ້ອຍມັກຄິດເຖິງຄວາມຄິດຂອງຕົນເອງກ່ອນ ຫຼາຍກວ່າການສັງເກດອາລົມ ຫຼື ມຸມມອງຂອງຜູ້ອື່ນ.", ja: "他者の感情や立場を気にかけるより、自分の考えを先に押し出しがちだ。", tl: "Mas inuuna ko ang sariling opinyon kaysa isaalang-alang ang damdamin o kalagayan ng iba.", zh: "比起顾及他人的感受或立场，我更容易先提出自己的想法。" },
+      { id: 8, dim: "empathy", rev: true,  ko: "나는 낯선 문화권 사람의 행동이 이해되지 않을 때 무관심하게 넘겨버린다.", vi: "Khi không hiểu hành vi của người thuộc nền văn hóa xa lạ, tôi thường bỏ qua một cách thờ ơ.", km: "ពេលមិនយល់ពីទង្វើរបស់អ្នកមកពីវប្បធម៌ផ្សេង ខ្ញុំតែងតែមើលរំលងដោយមិនខ្វល់។", th: "เมื่อไม่เข้าใจพฤติกรรมของคนที่มาจากวัฒนธรรมอื่น ฉันมักปล่อยผ่านอย่างไม่ใส่ใจ", lo: "ເມື່ອບໍ່ເຂົ້າໃຈພຶດຕິກຳຂອງຄົນທີ່ມາຈາກວັດທະນະທຳອື່ນ ຂ້ອຍມັກປ່ອຍຜ່ານໂດຍບໍ່ສົນໃຈ.", ja: "慣れない文化圏の人の行動が理解できないとき、無関心にやり過ごしてしまう。", tl: "Kapag hindi ko maintindihan ang kilos ng ibang kultura, hinahayaan ko lang nang walang pakialam.", zh: "当不理解陌生文化圈之人的行为时，我往往冷漠地一带而过。" },
 
       // 2. 개방성 (Q9~Q16)
-      { id: 9, dim: "openness", rev: false, text: "나는 나와 다른 생활 습관이나 문화를 접할 때 호기심을 갖고 살펴본다." },
-      { id: 10, dim: "openness", rev: false, text: "나는 다양한 배경의 사람들과 어울리며 새로운 관점을 배우는 것을 좋아한다." },
-      { id: 11, dim: "openness", rev: false, text: "나는 전통이나 관습이 달라도 그 나름의 의미와 가치를 인정하려 한다." },
-      { id: 12, dim: "openness", rev: false, text: "나는 처음 접하는 음식, 예절, 문화 행사도 열린 마음으로 경험해 보려 한다." },
-      { id: 13, dim: "openness", rev: false, text: "나는 정답이 하나가 아니라고 생각하며 여러 방식의 가능성을 열어둔다." },
-      { id: 14, dim: "openness", rev: true,  text: "나는 익숙한 방식과 다른 문화를 보면 본능적으로 거부감이 든다." },
-      { id: 15, dim: "openness", rev: true,  text: "나는 '우리 방식'이 가장 옳다는 고정관념을 쉽게 내려놓지 못한다." },
-      { id: 16, dim: "openness", rev: true,  text: "나는 나와 다른 가치관을 가진 사람과는 거리를 두는 편이다." },
+      { id: 9, dim: "openness", rev: false, ko: "나는 나와 다른 생활 습관이나 문화를 접할 때 호기심을 갖고 살펴본다.", vi: "Khi tiếp xúc với thói quen sinh hoạt hoặc văn hóa khác mình, tôi quan sát với sự tò mò tích cực.", km: "ពេលជួបទម្លាប់រស់នៅ ឬវប្បធម៌ខុសពីខ្ញុំ ខ្ញុំសង្កេតមើលដោយចំណាប់អារម្មណ៍ចង់ដឹង។", th: "เมื่อได้พบวิถีชีวิตหรือวัฒนธรรมที่ต่างจากฉัน ฉันมักสังเกตด้วยความอยากรู้อยากเห็น", lo: "ເມື່ອໄດ້ພົບວິຖີຊີວິດ ຫຼື ວັດທະນະທຳທີ່ຕ່າງຈາກຂ້ອຍ ຂ້ອຍມັກສັງເກດດ້ວຍຄວາມຢາກຮູ້ຢາກເຫັນ.", ja: "自分と違う生活習慣や文化に触れるとき、好奇心を持って観察する。", tl: "Kapag nakakasalamuha ng ibang gawi o kultura, tinitingnan ko ito nang may pagkamausisa.", zh: "当接触与我不同的生活习惯或文化时，我会带着好奇心去了解。" },
+      { id: 10, dim: "openness", rev: false, ko: "나는 다양한 배경의 사람들과 어울리며 새로운 관점을 배우는 것을 좋아한다.", vi: "Tôi thích giao lưu với người có nhiều nền tảng khác nhau và học hỏi góc nhìn mới.", km: "ខ្ញុំចូលចិត្តរាប់អានអ្នកមានប្រវត្តិចម្រុះ និងរៀនទស្សនៈថ្មីៗ។", th: "ฉันชอบคบหากับผู้คนจากหลากหลายภูมิหลังและเรียนรู้มุมมองใหม่ๆ", lo: "ຂ້ອຍມັກຄົບຫາກັບຜູ້ຄົນຈາກຫຼາກຫຼາຍພື້ນຖານ ແລະ ຮຽນຮູ້ມຸມມອງໃໝ່ໆ.", ja: "多様な背景の人と関わり、新しい視点を学ぶのが好きだ。", tl: "Gusto kong makihalubilo sa may iba't ibang pinagmulan at matuto ng bagong pananaw.", zh: "我喜欢与不同背景的人交往并学习新的视角。" },
+      { id: 11, dim: "openness", rev: false, ko: "나는 전통이나 관습이 달라도 그 나름의 의미와 가치를 인정하려 한다.", vi: "Dù truyền thống hay phong tục khác nhau, tôi vẫn cố gắng công nhận ý nghĩa và giá trị riêng của nó.", km: "ទោះបីប្រពៃណី ឬទំនៀមទម្លាប់ខុសគ្នា ក៏ខ្ញុំព្យាយាមទទួលស្គាល់អត្ថន័យ និងតម្លៃរបស់វា។", th: "แม้ประเพณีหรือธรรมเนียมจะต่างกัน ฉันก็พยายามยอมรับความหมายและคุณค่าในแบบของสิ่งนั้น", lo: "ເຖິງປະເພນີ ຫຼື ຮີດຄອງຈະຕ່າງກັນ ຂ້ອຍກໍພະຍາຍາມຍອມຮັບຄວາມໝາຍ ແລະ ຄຸນຄ່າໃນແບບຂອງສິ່ງນັ້ນ.", ja: "伝統や習慣が異なっても、それぞれの意味や価値を認めようとする。", tl: "Kahit magkaiba ang tradisyon o kaugalian, sinisikap kong kilalanin ang halaga nito.", zh: "即使传统或习俗不同，我也努力认可其自身的意义与价值。" },
+      { id: 12, dim: "openness", rev: false, ko: "나는 처음 접하는 음식, 예절, 문화 행사도 열린 마음으로 경험해 보려 한다.", vi: "Tôi cố gắng trải nghiệm với tinh thần cởi mở cả món ăn, nghi thức và sự kiện văn hóa lần đầu gặp.", km: "ខ្ញុំព្យាយាមសាកល្បងដោយចិត្តបើកចំហចំពោះម្ហូបអាហារ ទំនៀម និងកម្មវិធីវប្បធម៌ដែលមិនធ្លាប់ជួប។", th: "ฉันพยายามเปิดใจลองสัมผัสอาหาร มารยาท และงานวัฒนธรรมที่ไม่เคยเจอมาก่อน", lo: "ຂ້ອຍພະຍາຍາມເປີດໃຈລອງສຳຜັດອາຫານ ຮີດຄອງ ແລະ ງານວັດທະນະທຳທີ່ບໍ່ເຄີຍພົບມາກ່ອນ.", ja: "初めて接する食べ物やマナー、文化行事も、開かれた気持ちで体験してみようとする。", tl: "Sinisikap kong subukan nang bukas ang isip ang bagong pagkain, kaugalian, at kultura.", zh: "对于初次接触的饮食、礼仪和文化活动，我也愿意以开放的心态去体验。" },
+      { id: 13, dim: "openness", rev: false, ko: "나는 정답이 하나가 아니라고 생각하며 여러 방식의 가능성을 열어둔다.", vi: "Tôi nghĩ không chỉ có một đáp án đúng duy nhất và luôn mở rộng khả năng cho nhiều cách làm.", km: "ខ្ញុំគិតថាមិនមែនមានតែចម្លើយត្រូវតែមួយទេ ហើយបើកឱកាសសម្រាប់វិធីជាច្រើន។", th: "ฉันคิดว่าคำตอบไม่ได้มีเพียงหนึ่งเดียว และเปิดรับความเป็นไปได้ของหลายแนวทาง", lo: "ຂ້ອຍຄິດວ່າຄຳຕອບບໍ່ໄດ້ມີພຽງໜຶ່ງດຽວ ແລະ ເປີດຮັບຄວາມເປັນໄປໄດ້ຂອງຫຼາຍແນວທາງ.", ja: "正解は一つではないと考え、複数のやり方の可能性を開いておく。", tl: "Naniniwala akong walang iisang tamang sagot at bukas sa iba't ibang paraan.", zh: "我认为答案并不唯一，并愿意为多种做法保留可能性。" },
+      { id: 14, dim: "openness", rev: true,  ko: "나는 익숙한 방식과 다른 문화를 보면 본능적으로 거부감이 든다.", vi: "Khi thấy văn hóa khác với cách quen thuộc, tôi thường có cảm giác phản bác theo bản năng.", km: "ពេលឃើញវប្បធម៌ខុសពីទម្លាប់ ខ្ញុំច្រើនមានអារម្មណ៍ប្រឆាំងដោយធម្មជាតិ។", th: "เมื่อเห็นวัฒนธรรมที่ต่างจากความคุ้นเคย ฉันมักรู้สึกต่อต้านโดยอัตโนมัติ", lo: "ເມື່ອເຫັນວັດທະນະທຳທີ່ຕ່າງຈາກຄວາມຄຸ້ນເຄີຍ ຂ້ອຍມັກຮູ້ສຶກຕໍ່ຕ້ານໂດຍອັດຕະໂນມັດ.", ja: "慣れたやり方と異なる文化を見ると、本能的に抵抗感が出る。", tl: "Kapag nakakakita ng kulturang iba sa nakasanayan, agad akong nakakaramdam ng pagtutol.", zh: "看到与熟悉方式不同的文化时，我本能地会产生排斥感。" },
+      { id: 15, dim: "openness", rev: true,  ko: "나는 '우리 방식'이 가장 옳다는 고정관념을 쉽게 내려놓지 못한다.", vi: "Tôi khó buông bỏ định kiến cho rằng 'cách của chúng tôi' mới là đúng nhất.", km: "ខ្ញុំពិបាកដាក់ចុះការយល់ឃើញថារបៀបរបស់យើងត្រឹមត្រូវបំផុត។", th: "ฉันละวางความคิดยึดติดว่า 'แบบของเรา' ถูกต้องที่สุดได้ยาก", lo: "ຂ້ອຍລະວາງຄວາມຄິດຍຶດຕິດວ່າ 'ແບບຂອງພວກເຮົາ' ຖືກຕ້ອງທີ່ສຸດໄດ້ຍາກ.", ja: "「私たちのやり方」が一番正しいという固定観念をなかなか手放せない。", tl: "Mahirap kong bitawan ang paniniwalang ang 'aming paraan' ang pinakatama.", zh: "我很难放下“我们的做法才最正确”这一刻板印象。" },
+      { id: 16, dim: "openness", rev: true,  ko: "나는 나와 다른 가치관을 가진 사람과는 거리를 두는 편이다.", vi: "Tôi thường giữ khoảng cách với những người có giá trị quan khác mình.", km: "ខ្ញុំជាទូទៅរក្សាគម្លាតពីអ្នកដែលមានគុណតម្លៃខុសពីខ្ញុំ។", th: "ฉันมักรักษาระยะห่างจากผู้ที่มีค่านิยมต่างจากฉัน", lo: "ຂ້ອຍມັກຮັກສາໄລຍະຫ່າງຈາກຜູ້ທີ່ມີຄ່ານິຍົມຕ່າງຈາກຂ້ອຍ.", ja: "自分と異なる価値観を持つ人とは、距離を置きがちだ。", tl: "Lumalayo ako sa mga may ibang pinahahalagahan kaysa sa akin.", zh: "对于与我价值观不同的人，我倾向于保持距离。" },
 
       // 3. 사회적 주도성 (Q17~Q24)
-      { id: 17, dim: "initiative", rev: false, text: "나는 새로운 모임이나 낯선 사람들과의 자리에서도 먼저 말을 걸어보는 편이다." },
-      { id: 18, dim: "initiative", rev: false, text: "나는 공동체 활동이나 팀 프로젝트에서 역할을 맡아 주도적으로 움직인다." },
-      { id: 19, dim: "initiative", rev: false, text: "나는 말이 잘 통하지 않더라도 몸짓, 번역, 쉬운 단어 등을 활용해 소통을 시도한다." },
-      { id: 20, dim: "initiative", rev: false, text: "나는 새로운 사람을 만나는 과정에서 에너지를 얻고 관계를 넓혀간다." },
-      { id: 21, dim: "initiative", rev: false, text: "나는 모임이나 대화의 분위기를 자연스럽게 이끌어가는 편이다." },
-      { id: 22, dim: "initiative", rev: true,  text: "나는 낯선 사람들이 많은 자리에 가면 말수가 줄고 구석에 머물게 된다." },
-      { id: 23, dim: "initiative", rev: true,  text: "나는 누군가 먼저 다가오기 전까지는 스스로 인사를 건네기 어렵다." },
-      { id: 24, dim: "initiative", rev: true,  text: "나는 새로운 환경에서 사람들과 어울릴 기회를 만들지 않고 기다리는 편이다." },
+      { id: 17, dim: "initiative", rev: false, ko: "나는 새로운 모임이나 낯선 사람들과의 자리에서도 먼저 말을 걸어보는 편이다.", vi: "Ngay cả trong buổi gặp gỡ mới hoặc với người lạ, tôi vẫn thường chủ động bắt chuyện trước.", km: "ទោះបីក្នុងការជួបជុំថ្មី ឬជាមួយមនុស្សមិនស្គាល់គ្នា ក៏ខ្ញុំតែងតែចាប់ផ្តើមនិយាយមុន។", th: "แม้ในกลุ่มใหม่หรือกับคนที่ไม่คุ้นเคย ฉันก็มักเริ่มชวนคุยก่อน", lo: "ເຖິງໃນກຸ່ມໃໝ່ ຫຼື ກັບຄົນທີ່ບໍ່ຄຸ້ນເຄີຍ ຂ້ອຍກໍມັກເລີ່ມຊວນລົມກ່ອນ.", ja: "新しい集まりや初対面の場でも、自分から話しかける方だ。", tl: "Kahit sa bagong grupo o hindi kakilala, madalas akong unang makipag-usap.", zh: "即使在新的聚会或面对陌生人时，我也倾向于先开口搭话。" },
+      { id: 18, dim: "initiative", rev: false, ko: "나는 공동체 활동이나 팀 프로젝트에서 역할을 맡아 주도적으로 움직인다.", vi: "Tôi chủ động đảm nhận vai trò và hành động trong các hoạt động cộng đồng hoặc dự án nhóm.", km: "ខ្ញុំទទួលតួនាទី និងធ្វើសកម្មភាពដោយម្ចាស់ការក្នុងសកម្មភាពសហគមន៍ ឬគម្រោងក្រុម។", th: "ฉันรับผิดชอบบทบาทและลงมือทำอย่างกระตือรือร้นในกิจกรรมชุมชนหรือโครงการกลุ่ม", lo: "ຂ້ອຍຮັບຜິດຊອບບົດບາດ ແລະ ລົງມືເຮັດຢ່າງກະຕືລືລົ້ນໃນກິດຈະກຳຊຸມຊົນ ຫຼື ໂຄງການກຸ່ມ.", ja: "地域活動やチーム活動で役割を引き受け、主体的に動く。", tl: "Aktibo akong humahawak ng gawain sa komunidad o pangkatang proyekto.", zh: "在社区活动或团队项目中，我会承担角色并主动推进。" },
+      { id: 19, dim: "initiative", rev: false, ko: "나는 말이 잘 통하지 않더라도 몸짓, 번역, 쉬운 단어 등을 활용해 소통을 시도한다.", vi: "Dù bất đồng ngôn ngữ, tôi vẫn cố gắng giao tiếp bằng cử chỉ, bản dịch hoặc từ ngữ đơn giản.", km: "ទោះបីមិនសូវយល់ភាសាគ្នា ក៏ខ្ញុំព្យាយាមទំនាក់ទំនងដោយកាយវិការ ការបកប្រែ ឬពាក្យងាយៗ។", th: "แม้สื่อสารกันไม่คล่องนัก ฉันก็พยายามสื่อสารด้วยท่าทาง คำแปล หรือคำง่ายๆ", lo: "ເຖິງສື່ສານກັນບໍ່ຄ່ອງ ຂ້ອຍກໍພະຍາຍາມສື່ສານດ້ວຍທ່າທາງ ຄຳແປ ຫຼື ຄຳງ່າຍໆ.", ja: "言葉が十分通じなくても、身振りや翻訳、やさしい言葉を使って伝えようとする。", tl: "Kahit hindi magkaintindihan sa wika, sumusubok akong makipag-usap gamit ang kilos o simpleng salita.", zh: "即使语言不太通畅，我也会尝试借助手势、翻译或简单词语进行沟通。" },
+      { id: 20, dim: "initiative", rev: false, ko: "나는 새로운 사람을 만나는 과정에서 에너지를 얻고 관계를 넓혀간다.", vi: "Tôi nhận được năng lượng và mở rộng mối quan hệ trong quá trình gặp gỡ những người mới.", km: "ខ្ញុំទទួលបានថាមពល និងពង្រីកទំនាក់ទំនងក្នុងពេលជួបមនុស្សថ្មីៗ។", th: "ฉันได้รับพลังและขยายความสัมพันธ์จากการได้พบปะผู้คนใหม่ๆ", lo: "ຂ້ອຍໄດ້ຮັບພະລັງ ແລະ ຂະຫຍາຍສາຍພົວພັນຈາກການໄດ້ພົບປະຜູ້ຄົນໃໝ່ໆ.", ja: "新しい人と出会う過程でエネルギーを得て、つながりを広げていく。", tl: "Nagkakaroon ako ng sigla at napapalawak ang ugnayan sa pagkilala ng bagong tao.", zh: "在结识新朋友的过程中，我能获得能量并拓展人际关系。" },
+      { id: 21, dim: "initiative", rev: false, ko: "나는 모임이나 대화의 분위기를 자연스럽게 이끌어가는 편이다.", vi: "Tôi thường dẫn dắt bầu không khí của buổi gặp gỡ hoặc cuộc trò chuyện một cách tự nhiên.", km: "ខ្ញុំជាទូទៅដឹកនាំបរិយាកាសនៃការជួបជុំ ឬការសន្ទនាដោយធម្មជាតិ។", th: "ฉันมักช่วยสร้างและนำบรรยากาศการพูดคุยหรือการรวมกลุ่มได้อย่างเป็นธรรมชาติ", lo: "ຂ້ອຍມັກຊ່ວຍສ້າງ ແລະ ນຳບັນຍາກາດການສົນທະນາ ຫຼື ການລວມກຸ່ມໄດ້ຢ່າງເປັນທຳມະຊາດ.", ja: "集まりや会話の雰囲気を自然とリードする方だ。", tl: "Natural kong napapangunahan ang daloy ng usapan o pagtitipon.", zh: "在聚会或交谈中，我往往能自然地带动气氛。" },
+      { id: 22, dim: "initiative", rev: true,  ko: "나는 낯선 사람들이 많은 자리에 가면 말수가 줄고 구석에 머물게 된다.", vi: "Khi đến nơi có nhiều người lạ, tôi thường ít nói hơn và đứng ở một góc.", km: "ពេលទៅកន្លែងមានមនុស្សមិនស្គាល់ច្រើន ខ្ញុំនិយាយតិច និងនៅតែមួយជ្រុង។", th: "เมื่อไปในที่ที่มีคนแปลกหน้าเยอะ ฉันมักพูดน้อยลงและอยู่เงียบๆ มุมหนึ่ง", lo: "ເມື່ອໄປໃນບ່ອນທີ່ມີຄົນແປກໜ້າຫຼາຍ ຂ້ອຍມັກເວົ້າໜ້ອຍລົງ ແລະ ຢູ່ງຽບໆ ມຸມໜຶ່ງ.", ja: "知らない人が多い場に行くと、口数が減り隅の方に留まりがちだ。", tl: "Kapag maraming hindi kakilala, tumatahimik ako at nananatili sa isang tabi.", zh: "到了陌生人多的场合，我说话会变少，倾向待在角落。" },
+      { id: 23, dim: "initiative", rev: true,  ko: "나는 누군가 먼저 다가오기 전까지는 스스로 인사를 건네기 어렵다.", vi: "Tôi thấy khó tự mình chào hỏi trước khi có người chủ động lại gần.", km: "ខ្ញុំពិបាកនឹងផ្តើមជំរាបសួរមុន បើគ្មានអ្នកណាដើរចូលមកជិតខ្ញុំជាមុន។", th: "ฉันมักไม่กล้าทักทายก่อน หากไม่มีใครเดินเข้ามาทักฉันก่อน", lo: "ຂ້ອຍມັກບໍ່ກ້າທັກທາຍກ່ອນ ຫາກບໍ່ມີໃຜຍ່າງເຂົ້າມາທັກຂ້ອຍກ່ອນ.", ja: "誰かが先に歩み寄ってくれるまでは、自分から挨拶しにくい。", tl: "Nahihirapan akong bumati muna hangga't walang lumalapit sa akin.", zh: "在别人先走近之前，我很难主动上前打招呼。" },
+      { id: 24, dim: "initiative", rev: true,  ko: "나는 새로운 환경에서 사람들과 어울릴 기회를 만들지 않고 기다리는 편이다.", vi: "Trong môi trường mới, tôi thường chờ đợi chứ không chủ động tạo cơ hội làm quen.", km: "ក្នុងបរិយាកាសថ្មី ខ្ញុំច្រើនរង់ចាំ ជាជាងបង្កើតឱកាសរាប់អាន។", th: "ในสภาพแวดล้อมใหม่ ฉันมักรอคอยมากกว่าที่จะสร้างโอกาสทำความรู้จักผู้อื่น", lo: "ໃນສະພາບແວດລ້ອມໃໝ່ ຂ້ອຍມັກລໍຖ້າ ຫຼາຍກວ່າການສ້າງໂອກາດທຳຄວາມຮູ້ຈັກຜູ້ອື່ນ.", ja: "新しい環境では、自分から交流の機会をつくるより待つ方だ。", tl: "Sa bagong lugar, naghihintay lang ako kaysa gumawa ng paraan para makihalubilo.", zh: "在陌生环境中，我往往等着别人靠近，而不主动创造交流机会。" },
 
       // 4. 정서적 안정성 (Q25~Q32)
-      { id: 25, dim: "stability", rev: false, text: "나는 낯선 환경에 놓여도 쉽게 흔들리지 않고 마음을 추스를 수 있다." },
-      { id: 26, dim: "stability", rev: false, text: "나는 의사소통에서 실수를 하더라도 과도하게 위축되거나 자책하지 않는다." },
-      { id: 27, dim: "stability", rev: false, text: "나는 문화 차이로 오해가 생겨도 감정적으로 치우치지 않고 차분히 대응한다." },
-      { id: 28, dim: "stability", rev: false, text: "나는 예측하지 못한 변수나 긴장되는 순간에도 평정심을 유지하려 한다." },
-      { id: 29, dim: "stability", rev: false, text: "나는 스트레스가 쌓여도 스스로 회복하는 나름의 방법(휴식·전환)을 가지고 있다." },
-      { id: 30, dim: "stability", rev: true,  text: "나는 낯선 상황이나 갈등이 생기면 가슴이 뛰고 쉽게 불안해진다." },
-      { id: 31, dim: "stability", rev: true,  text: "나는 작은 오해나 실수에도 크게 당황해 하루 종일 신경이 쓰인다." },
-      { id: 32, dim: "stability", rev: true,  text: "나는 환경이 급격히 달라지면 심리적으로 쉽게 지치고 예민해진다." },
+      { id: 25, dim: "stability", rev: false, ko: "나는 낯선 환경에 놓여도 쉽게 흔들리지 않고 마음을 추스를 수 있다.", vi: "Ngay cả khi ở môi trường xa lạ, tôi vẫn không dễ dao động và có thể tự trấn tĩnh.", km: "ទោះបីស្ថិតក្នុងបរិយាកាសថ្មី ខ្ញុំមិនងាយរង្គោះរង្គើ និងអាចសម្រួលចិត្តបាន។", th: "แม้ต้องอยู่ในสิ่งแวดล้อมใหม่ ฉันก็ไม่หวั่นไหวง่ายและตั้งสติได้ดี", lo: "ເຖິງຕ້ອງຢູ່ໃນສະພາບແວດລ້ອມໃໝ່ ຂ້ອຍກໍບໍ່ຫວັ່ນໄຫວງ່າຍ ແລະ ຕັ້ງສະຕິໄດ້ດີ.", ja: "慣れない環境に置かれても大きく揺れず、気持ちを整えることができる。", tl: "Kahit nasa bagong kapaligiran, hindi ako madaling matibag at nakakabawi agad.", zh: "即使置身陌生环境，我也不易动摇，能够稳住心态。" },
+      { id: 26, dim: "stability", rev: false, ko: "나는 의사소통에서 실수를 하더라도 과도하게 위축되거나 자책하지 않는다.", vi: "Dù mắc lỗi khi giao tiếp, tôi không bị thu mình hay tự trách bản thân quá mức.", km: "ទោះបីមានកំហុសពេលសន្ទនា ខ្ញុំមិនរួញរា ឬបន្ទោសខ្លួនឯងហួសហេតុទេ។", th: "แม้พูดสื่อสารผิดพลาด ฉันก็ไม่หดหู่หรือโทษตัวเองรุนแรงเกินไป", lo: "ເຖິງເວົ້າສື່ສານຜິດພາດ ຂ້ອຍກໍບໍ່ທໍ້ຖອຍ ຫຼື ໂທດຕົວເອງຮຸນແຮງເກີນໄປ.", ja: "コミュニケーションで失敗しても、過度に萎縮したり自分を責めすぎたりしない。", tl: "Kahit magkamali sa pakikipag-usap, hindi ako labis na nanliliit o naninisi sa sarili.", zh: "即使在沟通中出错，我也不会过度退缩或苛责自己。" },
+      { id: 27, dim: "stability", rev: false, ko: "나는 문화 차이로 오해가 생겨도 감정적으로 치우치지 않고 차분히 대응한다.", vi: "Khi xảy ra hiểu lầm do khác biệt văn hóa, tôi phản ứng bình tĩnh mà không thiên về cảm xúc.", km: "ពេលមានការយល់ច្រឡំដោយសារភាពខុសគ្នានៃវប្បធម៌ ខ្ញុំឆ្លើយតបស្ងប់ស្ងាត់ដោយមិនលម្អៀងអារម្មណ៍។", th: "เมื่อเกิดความเข้าใจผิดจากความต่างทางวัฒนธรรม ฉันรับมืออย่างใจเย็นไม่ใช้อารมณ์นำ", lo: "ເມື່ອເກີດຄວາມເຂົ້າໃຈຜິດຈາກຄວາມຕ່າງທາງວັດທະນະທຳ ຂ້ອຍຮັບມືຢ່າງໃຈເຢັນບໍ່ໃຊ້ອາລົມນຳ.", ja: "文化の違いで誤解が生じても、感情的にならず落ち着いて対応する。", tl: "Kahit may hindi pagkakaunawaan dahil sa kultura, mahinahon akong tumutugon.", zh: "即使因文化差异产生误会，我也能保持冷静而不情绪化应对。" },
+      { id: 28, dim: "stability", rev: false, ko: "나는 예측하지 못한 변수나 긴장되는 순간에도 평정심을 유지하려 한다.", vi: "Tôi cố gắng giữ sự điềm tĩnh ngay cả khi có biến số bất ngờ hoặc khoảnh khắc căng thẳng.", km: "ខ្ញុំព្យាយាមរក្សាភាពស្ងប់ស្ងាត់ ទោះមានរឿងមិននឹកស្មាន ឬពេលតានតឹង។", th: "ฉันพยายามรักษาความสงบนิ่งแม้เผชิญเหตุไม่คาดคิดหรือช่วงเวลาที่ตึงเครียด", lo: "ຂ້ອຍພະຍາຍາມຮັກສາຄວາມສະຫງົບ ເຖິງພົບເຫດບໍ່ຄາດຄິດ ຫຼື ຊ່ວງເວລາທີ່ຕຶງຄຽດ.", ja: "予期せぬ出来事や緊張する場面でも、平常心を保とうとする。", tl: "Sinisikap kong manatiling kalmado kahit may biglaang pagbabago o tensyon.", zh: "在突发状况或紧张时刻，我也努力保持镇定。" },
+      { id: 29, dim: "stability", rev: false, ko: "나는 스트레스가 쌓여도 스스로 회복하는 나름의 방법(휴식·전환)을 가지고 있다.", vi: "Dù tích tụ căng thẳng, tôi có cách riêng để tự hồi phục như nghỉ ngơi hoặc đổi hoạt động.", km: "ទោះមានភាពតានតឹង ខ្ញុំមានវិធីស្តារខ្លួនឯងដូចជាការសម្រាក ឬប្តូរសកម្មភាព។", th: "แม้สะสมความเครียด ฉันก็มีวิธีฟื้นฟูใจของตัวเอง เช่น การพักผ่อนหรือเปลี่ยนกิจกรรม", lo: "ເຖິງສະສົມຄວາມຄຽດ ຂ້ອຍກໍມີວິທີຟື້ນຟູໃຈຂອງຕົນເອງ ເຊັ່ນ: ການພັກຜ່ອນ ຫຼື ປ່ຽນກິດຈະກຳ.", ja: "ストレスがたまっても、休息や気分転換など自分なりの回復方法を持っている。", tl: "Kapag nai-stress, may sarili akong paraan para makabawi tulad ng pahinga.", zh: "即使积累了压力，我也有自己的恢复方式（如休息、转换心情）。" },
+      { id: 30, dim: "stability", rev: true,  ko: "나는 낯선 상황이나 갈등이 생기면 가슴이 뛰고 쉽게 불안해진다.", vi: "Khi gặp tình huống lạ hoặc mâu thuẫn, tim tôi đập nhanh và dễ lo lắng.", km: "ពេលជួបស្ថានភាពថ្មី ឬជម្លោះ បេះដូងខ្ញុំលោតញាប់ និងងាយថប់បារម្ភ។", th: "เมื่อเผชิญสถานการณ์แปลกใหม่หรือความขัดแย้ง ใจฉันมักเต้นแรงและกังวลง่าย", lo: "ເມື່ອພົບສະຖານະການແປກໃໝ່ ຫຼື ຄວາມຂັດແຍ້ງ ໃຈຂ້ອຍມັກເຕັ້ນແຮງ ແລະ ກັງວົນງ່າຍ.", ja: "慣れない状況や葛藤が起きると、胸がドキドキして不安になりやすい。", tl: "Kapag may bagong sitwasyon o alitan, bumibilis ang tibok ng puso ko at kinakabahan ako.", zh: "遇到陌生情境或冲突时，我容易心跳加快并感到不安。" },
+      { id: 31, dim: "stability", rev: true,  ko: "나는 작은 오해나 실수에도 크게 당황해 하루 종일 신경이 쓰인다.", vi: "Chỉ vì hiểu lầm hay sai sót nhỏ, tôi cũng dễ bối rối và bận tâm suốt cả ngày.", km: "គ្រាន់តែការយល់ច្រឡំ ឬកំហុសតូចតាច ខ្ញុំក៏ងាយភ័យ និងគិតច្រើនពេញមួយថ្ងៃ។", th: "เพียงความเข้าใจผิดหรือข้อผิดพลาดเล็กน้อย ฉันก็ตกใจและกังวลใจไปทั้งวัน", lo: "ພຽງຄວາມເຂົ້າໃຈຜິດ ຫຼື ຂໍ້ຜິດພາດເລັກນ້ອຍ ຂ້ອຍກໍຕົກໃຈ ແລະ ກັງວົນໃຈໄປທັງມື້.", ja: "小さな誤解やミスでも大きく慌ててしまい、一日中気になってしまう。", tl: "Sa maliit na pagkakamali o hindi pagkakaunawaan, nag-aalala ako buong araw.", zh: "即使是很小的误会或失误，我也容易慌乱并在意一整天。" },
+      { id: 32, dim: "stability", rev: true,  ko: "나는 환경이 급격히 달라지면 심리적으로 쉽게 지치고 예민해진다.", vi: "Khi môi trường thay đổi đột ngột, tôi dễ mệt mỏi về tâm lý và trở nên nhạy cảm.", km: "ពេលបរិយាកាសប្រែប្រួលភ្លាមៗ ខ្ញុំងាយហត់នឿយផ្លូវចិត្ត និងឆាប់ប្រតិកម្ម។", th: "เมื่อสิ่งแวดล้อมเปลี่ยนแปลงกะทันหัน ฉันมักล้าทางใจและหงุดหงิดง่าย", lo: "ເມື່ອສະພາບແວດລ້ອມປ່ຽນແປງກະທັນຫັນ ຂ້ອຍມັກອິດເມື່ອຍທາງໃຈ ແລະ ອ່ອນໄຫວງ່າຍ.", ja: "環境が急に変わると、心理的に疲れやすく敏感になりやすい。", tl: "Kapag biglang nagbago ang kapaligiran, madali akong mapagod at maging sensitibo.", zh: "当环境剧烈变化时，我在心理上容易疲惫且变得敏感。" },
 
       // 5. 유연성 (Q33~Q40)
-      { id: 33, dim: "flexibility", rev: false, text: "나는 계획이나 규칙이 갑자기 바뀌어도 상황에 맞춰 빠르게 방식을 조정한다." },
-      { id: 34, dim: "flexibility", rev: false, text: "나는 한 가지 방법이 통하지 않으면 다른 접근법을 시도하는 데 주저하지 않는다." },
-      { id: 35, dim: "flexibility", rev: false, text: "나는 일 처리나 관계에서 정해진 틀만 고집하기보다 현실에 맞게 바꾼다." },
-      { id: 36, dim: "flexibility", rev: false, text: "나는 불확실하고 모호한 상황에서도 유연하게 대처할 수 있다." },
-      { id: 37, dim: "flexibility", rev: false, text: "나는 새로운 환경의 기준에 맞춰 내 행동과 일정을 조율할 수 있다." },
-      { id: 38, dim: "flexibility", rev: true,  text: "나는 세운 계획이나 루틴이 틀어지면 크게 답답함을 느낀다." },
-      { id: 39, dim: "flexibility", rev: true,  text: "나는 익숙한 절차가 바뀌면 새로운 방식에 적응하기까지 오래 걸린다." },
-      { id: 40, dim: "flexibility", rev: true,  text: "나는 상황이 달라져도 이전과 똑같은 방식으로만 해결하려 한다." }
+      { id: 33, dim: "flexibility", rev: false, ko: "나는 계획이나 규칙이 갑자기 바뀌어도 상황에 맞춰 빠르게 방식을 조정한다.", vi: "Ngay cả khi kế hoạch hay quy tắc thay đổi đột ngột, tôi vẫn nhanh chóng điều chỉnh cách làm theo tình huống.", km: "ទោះបីផែនការ ឬច្បាប់ប្រែប្រួលភ្លាមៗ ក៏ខ្ញុំសម្របវិធីធ្វើតាមស្ថានភាពបានលឿន។", th: "แม้แผนหรือกติกาเปลี่ยนกะทันหัน ฉันก็ปรับวิธีทำงานให้เข้ากับสถานการณ์ได้เร็ว", lo: "ເຖິງແຜນການ ຫຼື ກົດລະບຽບປ່ຽນກະທັນຫັນ ຂ້ອຍກໍປັບວິທີເຮັດໃຫ້ເຂົ້າກັບສະຖານະການໄດ້ໄວ.", ja: "計画やルールが急に変わっても、状況に合わせて素早くやり方を調整できる。", tl: "Kahit biglang magbago ang plano o patakaran, mabilis akong umaangkop sa sitwasyon.", zh: "即使计划或规则突然改变，我也能根据情况快速调整做法。" },
+      { id: 34, dim: "flexibility", rev: false, ko: "나는 한 가지 방법이 통하지 않으면 다른 접근법을 시도하는 데 주저하지 않는다.", vi: "Nếu một cách không hiệu quả, tôi không ngần ngại thử phương pháp tiếp cận khác.", km: "បើវិធីមួយមិនបានផល ខ្ញុំមិនរារែកក្នុងការសាកល្បងវិធីផ្សេងទៀតទេ។", th: "หากวิธีหนึ่งไม่ได้ผล ฉันไม่ลังเลที่จะลองแนวทางอื่น", lo: "ຫາກວິທີໜຶ່ງບໍ່ໄດ້ຜົນ ຂ້ອຍບໍ່ລັງເລທີ່ຈະລອງແນວທາງອື່ນ.", ja: "一つの方法がうまくいかなくても、別のアプローチを試すことをためらわない。", tl: "Kung hindi gumana ang isang paraan, hindi ako nag-aatubiling sumubok ng iba.", zh: "如果一种方法行不通，我不会犹豫去尝试其他途径。" },
+      { id: 35, dim: "flexibility", rev: false, ko: "나는 일 처리나 관계에서 정해진 틀만 고집하기보다 현실에 맞게 바꾼다.", vi: "Trong công việc và quan hệ, tôi điều chỉnh cho phù hợp thực tế thay vì giữ khư khư khuôn mẫu.", km: "ក្នុងការងារ និងទំនាក់ទំនង ខ្ញុំកែសម្រួលតាមជាក់ស្តែង ជាជាងប្រកាន់ខ្ជាប់តែទម្រង់ចាស់។", th: "ในการทำงานและความสัมพันธ์ ฉันปรับให้เหมาะกับความเป็นจริงมากกว่ายึดติดกับรูปแบบเดิม", lo: "ໃນການເຮັດວຽກ ແລະ ຄວາມສຳພັນ ຂ້ອຍປັບໃຫ້ເໝາະກັບຄວາມເປັນຈິງ ຫຼາຍກວ່າຍຶດຕິດກັບຮູບແບບເດີມ.", ja: "仕事や人間関係で決まった枠に固執せず、現実に合わせて変えていく。", tl: "Sa gawain at relasyon, binabagay ko sa sitwasyon imbes na ipilit ang nakasanayang porma.", zh: "在处理事务或人际关系时，我会结合现实调整，而不是死守固定框架。" },
+      { id: 36, dim: "flexibility", rev: false, ko: "나는 불확실하고 모호한 상황에서도 유연하게 대처할 수 있다.", vi: "Tôi có thể ứng phó linh hoạt ngay cả trong những tình huống không chắc chắn và mơ hồ.", km: "ខ្ញុំអាចដោះស្រាយដោយបត់បែនបាន ទោះស្ថានភាពមិនច្បាស់លាស់។", th: "ฉันสามารถรับมือได้อย่างยืดหยุ่นแม้ในสถานการณ์ที่ไม่แน่นอนหรือไม่ชัดเจน", lo: "ຂ້ອຍສາມາດຮັບມືໄດ້ຢ່າງຍືດຫຍຸ່ນ ເຖິງໃນສະຖານະການທີ່ບໍ່ແນ່ນອນ ຫຼື ບໍ່ຊັດເຈນ.", ja: "不確実であいまいな状況でも、柔軟に対処することができる。", tl: "Nakakaharap ako nang may flexibility kahit malabo o hindi tiyak ang sitwasyon.", zh: "即使在不确定或模糊的情境下，我也能灵活应对。" },
+      { id: 37, dim: "flexibility", rev: false, ko: "나는 새로운 환경의 기준에 맞춰 내 행동과 일정을 조율할 수 있다.", vi: "Tôi có thể điều chỉnh hành vi và lịch trình của mình cho phù hợp với chuẩn mực ở môi trường mới.", km: "ខ្ញុំអាចសម្របទង្វើ និងកាលវិភាគរបស់ខ្ញុំឱ្យត្រូវនឹងបរិយាកាសថ្មី។", th: "ฉันสามารถปรับพฤติกรรมและตารางเวลาของตนให้สอดคล้องกับบริบทในที่ใหม่ได้", lo: "ຂ້ອຍສາມາດປັບພຶດຕິກຳ ແລະ ຕາຕະລາງເວລາຂອງຕົນໃຫ້ສອດຄ່ອງກັບບ່ອນໃໝ່ໄດ້.", ja: "新しい環境の基準に合わせて、自分の行動やスケジュールを調整できる。", tl: "Naiaangkop ko ang aking kilos at iskedyul sa pamantayan ng bagong lugar.", zh: "我能够根据新环境的标准调整自己的行为与日程安排。" },
+      { id: 38, dim: "flexibility", rev: true,  ko: "나는 세운 계획이나 루틴이 틀어지면 크게 답답함을 느낀다.", vi: "Khi kế hoạch hoặc thói quen hằng ngày bị lệch đi, tôi cảm thấy rất bứt rứt.", km: "ពេលផែនការ ឬទម្លាប់ប្រចាំថ្ងៃខុសពីគ្រោងទុក ខ្ញុំមានអារម្មណ៍តានតឹងខ្លាំង។", th: "เมื่อแผนหรือกิจวัตรที่วางไว้คลาดเคลื่อน ฉันมักรู้สึกอึดอัดมาก", lo: "ເມື່ອແຜນການ ຫຼື ກິດຈະວັດທີ່ວາງໄວ້ຜິດຈາກທີ່ຄິດ ຂ້ອຍມັກຮູ້ສຶກອຶດອັດຫຼາຍ.", ja: "立てた計画やルーティンが崩れると、強い息苦しさを感じる。", tl: "Kapag nagulo ang plano o nakagawiang gawain, nakakaramdam ako ng matinding pagkainis.", zh: "当既定计划或日常规律被打乱时，我会感到非常憋闷。" },
+      { id: 39, dim: "flexibility", rev: true,  ko: "나는 익숙한 절차가 바뀌면 새로운 방식에 적응하기까지 오래 걸린다.", vi: "Khi quy trình quen thuộc thay đổi, tôi mất nhiều thời gian để thích nghi với cách mới.", km: "ពេលនីតិវិធីដែលធ្លាប់ស្គាល់ផ្លាស់ប្តូរ ខ្ញុំត្រូវការពេលយូរដើម្បីសម្របនឹងវិធីថ្មី។", th: "เมื่อขั้นตอนที่คุ้นเคยเปลี่ยนไป ฉันมักใช้เวลานานกว่าจะปรับตัวกับวิธีใหม่ได้", lo: "ເມື່ອຂັ້ນຕອນທີ່ຄຸ້ນເຄີຍປ່ຽນໄປ ຂ້ອຍມັກໃຊ້ເວລາດົນກວ່າຈະປັບຕົວກັບວິທີໃໝ່ໄດ້.", ja: "慣れた手順が変わると、新しい方法になじむまで時間がかかる。", tl: "Kapag nagbago ang nakasanayang proseso, matagal bago ako masanay sa bago.", zh: "熟悉的流程一旦改变，我往往需要很长时间才能适应新做法。" },
+      { id: 40, dim: "flexibility", rev: true,  ko: "나는 상황이 달라져도 이전과 똑같은 방식으로만 해결하려 한다.", vi: "Dù hoàn cảnh thay đổi, tôi vẫn chỉ cố giải quyết bằng cách giống như trước.", km: "ទោះស្ថានភាពផ្លាស់ប្តូរ ក៏ខ្ញុំនៅតែព្យាយាមដោះស្រាយតាមវិធីដដែល។", th: "แม้สถานการณ์เปลี่ยนไป ฉันก็ยังพยายามแก้ปัญหาด้วยวิธีเดิมๆ", lo: "ເຖິງສະຖານະການປ່ຽນໄປ ຂ້ອຍກໍຍັງພະຍາຍາມແກ້ບັນຫາດ້ວຍວິທີເດີມໆ.", ja: "状況が変わっても、以前とまったく同じやり方だけで解決しようとしてしまう。", tl: "Kahit iba na ang sitwasyon, parehong paraan pa rin ang ginagamit ko sa paglutas.", zh: "即使情况已经不同，我还是倾向于只用过去的老办法去解决。" }
     ];
 
+    let curLang = "ko";
+    let showKoSub = true;
     let jumpIdx = 0;
     let latestReport = null;
 
+    function readAnswers() {
+      const map = {};
+      QUESTIONS.forEach((q) => {
+        const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+        if (checked) map[q.id] = Number(checked.value);
+      });
+      return map;
+    }
+
+    function getSelectedNationality() {
+      const val = document.getElementById("respNat").value;
+      if (val === "기타") {
+        const custom = document.getElementById("respNatOther").value.trim();
+        return custom || UI_LANGS[curLang].unselected;
+      }
+      return val || UI_LANGS[curLang].unselected;
+    }
+
+    function syncOtherNationalityField() {
+      const val = document.getElementById("respNat").value;
+      document.getElementById("otherNatWrap").classList.toggle("visible", val === "기타");
+    }
+
+    function renderMetaSelects() {
+      const t = UI_LANGS[curLang];
+      const natSel = document.getElementById("respNat");
+      const prevNat = natSel.value;
+      natSel.innerHTML = NATIONALITIES.map(
+        (n) => `<option value="${n.value}">${n.labels[curLang] || n.labels.ko}</option>`
+      ).join("");
+      natSel.value = prevNat;
+      document.getElementById("respNatOther").placeholder = t.natOtherPh;
+      syncOtherNationalityField();
+
+      const staySel = document.getElementById("respStay");
+      const prevStay = staySel.value;
+      staySel.innerHTML = STAY_PERIODS.map(
+        (s) => `<option value="${s.value}">${s.labels[curLang] || s.labels.ko}</option>`
+      ).join("");
+      staySel.value = prevStay;
+    }
+
+    function updateProgress() {
+      const t = UI_LANGS[curLang];
+      const ans = readAnswers();
+      const cnt = Object.keys(ans).length;
+      const pct = Math.round((cnt / QUESTIONS.length) * 100);
+      document.getElementById("progressText").textContent = `${t.progress}: ${cnt} / ${QUESTIONS.length} (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function classifyScore(avg) {
+      const g = UI_LANGS[curLang].grades;
+      if (avg >= 4.0) return { label: g.high, cls: "badge-high", tier: "high" };
+      if (avg >= 3.0) return { label: g.mid, cls: "badge-mid", tier: "mid" };
+      return { label: g.low, cls: "badge-low", tier: "low" };
+    }
+
     function renderQuestions() {
+      const t = UI_LANGS[curLang];
+      const saved = readAnswers();
+
+      document.getElementById("lblKoSub").textContent = t.koSubLabel;
+      document.getElementById("uiScaleHint").textContent = t.scale.join(" · ");
+      document.getElementById("uiBadge").textContent = t.badge;
+      document.getElementById("uiTitle").textContent = t.title;
+      document.getElementById("uiDesc").textContent = t.desc;
+      document.getElementById("lblName").textContent = t.name;
+      document.getElementById("respName").placeholder = t.namePh;
+      document.getElementById("lblNat").textContent = t.nat;
+      document.getElementById("lblStay").textContent = t.stay;
+      document.getElementById("btnSubmit").textContent = t.submit;
+      document.getElementById("btnReset").textContent = t.reset;
+
+      document.getElementById("uiResBadge").textContent = t.resBadge;
+      document.getElementById("uiResTitle").textContent = t.resTitle;
+      document.getElementById("thDim").textContent = t.thDim;
+      document.getElementById("thSum").textContent = t.thSum;
+      document.getElementById("thAvg").textContent = t.thAvg;
+      document.getElementById("thGrade").textContent = t.thGrade;
+      document.getElementById("thGuide").textContent = t.thGuide;
+      document.getElementById("footLabel").textContent = t.footLabel;
+      document.getElementById("btnCsv").textContent = t.csv;
+      document.getElementById("btnPrint").textContent = t.print;
+      document.getElementById("uiFooter").textContent = t.footer;
+
+      renderMetaSelects();
+
       const container = document.getElementById("itemsContainer");
       container.innerHTML = "";
 
@@ -847,8 +1653,8 @@
         const header = document.createElement("div");
         header.className = "dim-header";
         header.innerHTML = `
-          <h2 class="dim-title">${dim.name}</h2>
-          <span class="dim-caption">${dim.caption}</span>
+          <h2 class="dim-title">${dim.name[curLang] || dim.name.ko}</h2>
+          <span class="dim-caption">${dim.caption[curLang] || dim.caption.ko}</span>
         `;
         block.appendChild(header);
 
@@ -858,12 +1664,18 @@
           row.className = "q-row";
           row.id = `q_row_${q.id}`;
 
-          const revHtml = q.rev ? `<span class="rev-chip">역채점 [R]</span>` : "";
-          const optsHtml = SCALE_LABELS.map((lbl, i) => {
+          const revHtml = q.rev ? `<span class="rev-chip">${t.revChip}</span>` : "";
+          const promptText = q[curLang] || q.ko;
+          const koSubHtml = (curLang !== "ko" && showKoSub)
+            ? `<div class="q-ko">Q${q.id}. ${q.ko}</div>`
+            : "";
+
+          const optsHtml = t.scale.map((lbl, i) => {
             const val = i + 1;
+            const isSel = saved[q.id] === val;
             return `
-              <label class="opt-label">
-                <input type="radio" name="q_${q.id}" value="${val}" />
+              <label class="opt-label ${isSel ? "active" : ""}">
+                <input type="radio" name="q_${q.id}" value="${val}" ${isSel ? "checked" : ""} />
                 <span>${lbl}</span>
               </label>
             `;
@@ -874,7 +1686,8 @@
               <span class="q-num">Q${q.id}</span>
               ${revHtml}
             </div>
-            <div class="q-prompt">${q.text}</div>
+            <div class="q-prompt">${promptText}</div>
+            ${koSubHtml}
             <div class="likert-grid">${optsHtml}</div>
           `;
 
@@ -895,26 +1708,15 @@
 
         container.appendChild(block);
       });
-    }
 
-    function readAnswers() {
-      const map = {};
-      QUESTIONS.forEach((q) => {
-        const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
-        if (checked) map[q.id] = Number(checked.value);
-      });
-      return map;
-    }
-
-    function updateProgress() {
-      const ans = readAnswers();
-      const cnt = Object.keys(ans).length;
-      const pct = Math.round((cnt / QUESTIONS.length) * 100);
-      document.getElementById("progressText").textContent = `응답 진행: ${cnt} / ${QUESTIONS.length} (${pct}%)`;
-      document.getElementById("progressFill").style.width = `${pct}%`;
+      updateProgress();
+      if (latestReport) {
+        showResults(false);
+      }
     }
 
     function highlightUnanswered(ans) {
+      const t = UI_LANGS[curLang];
       const missing = QUESTIONS.filter((q) => ans[q.id] === undefined);
       if (!missing.length) return;
 
@@ -928,7 +1730,7 @@
           if (top && !top.querySelector(".miss-chip")) {
             const chip = document.createElement("span");
             chip.className = "miss-chip";
-            chip.textContent = "미응답";
+            chip.textContent = t.missChip;
             top.appendChild(chip);
           }
         }
@@ -944,14 +1746,10 @@
       }
 
       const warn = document.getElementById("warnBox");
-      warn.textContent = `아직 응답하지 않은 문항이 ${missing.length}개 있습니다 (Q${missing.map((m) => m.id).join(", Q")}). 해당 문항으로 이동했습니다.`;
+      warn.textContent = t.warnMissing
+        .replace("{rem}", String(missing.length))
+        .replace("{ids}", missing.map((m) => `Q${m.id}`).join(", "));
       warn.style.display = "block";
-    }
-
-    function classifyScore(avg) {
-      if (avg >= 4.0) return { label: "높음", cls: "badge-high", tier: "high" };
-      if (avg >= 3.0) return { label: "보통", cls: "badge-mid", tier: "mid" };
-      return { label: "보완 필요", cls: "badge-low", tier: "low" };
     }
 
     function renderPentagonRadar(avgs) {
@@ -985,16 +1783,18 @@
 
         const [lx, ly] = pointOf(i, 1.25);
         const anchor = Math.abs(lx - cx) < 12 ? "middle" : (lx > cx ? "start" : "end");
-        markup += `<text x="${lx}" y="${ly + 4}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#0c192c">${d.short}</text>`;
+        const labelShort = d.short[curLang] || d.short.ko;
+        markup += `<text x="${lx}" y="${ly + 4}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#0c192c">${labelShort}</text>`;
       });
 
       svg.innerHTML = markup;
     }
 
-    function showResults() {
+    function showResults(shouldScroll = true) {
+      const t = UI_LANGS[curLang];
       const ans = readAnswers();
       if (Object.keys(ans).length < QUESTIONS.length) {
-        highlightUnanswered(ans);
+        if (shouldScroll) highlightUnanswered(ans);
         return;
       }
 
@@ -1019,7 +1819,14 @@
         const a = s / 8;
         avgs[d.key] = a;
         totalSum += s;
-        return { ...d, sum: s, avg: a };
+        return {
+          key: d.key,
+          shortLabel: d.short[curLang] || d.short.ko,
+          fullLabel: d.name[curLang] || d.name.ko,
+          guideMap: d.guide[curLang] || d.guide.ko,
+          sum: s,
+          avg: a
+        };
       });
 
       const totalAvg = totalSum / 40;
@@ -1028,27 +1835,31 @@
       const strongest = sorted[0];
       const weakest = sorted[sorted.length - 1];
 
-      const name = document.getElementById("respName").value.trim() || "익명 참여자";
-      const role = document.getElementById("respRole").value;
-      const exp = document.getElementById("respExp").value;
+      const name = document.getElementById("respName").value.trim() || t.anon;
+      const nat = getSelectedNationality();
+      const stayVal = document.getElementById("respStay").value;
+      const stayObj = STAY_PERIODS.find((s) => s.value === stayVal);
+      const stayLabel = stayObj ? (stayObj.labels[curLang] || stayObj.labels.ko) : t.unselected;
 
-      document.getElementById("metaSummary").textContent =
-        `참여자: ${name} · 활용 맥락: ${role} · 타문화 경험: ${exp}`;
+      document.getElementById("metaSummary").textContent = t.metaFmt
+        .replace("{name}", name)
+        .replace("{nat}", nat)
+        .replace("{stay}", stayLabel);
 
       document.getElementById("kpiGrid").innerHTML = `
         <div class="kpi-card">
-          <div class="kpi-k">전체 합계 / 평균 (40문항)</div>
+          <div class="kpi-k">${t.kpiTotal}</div>
           <div class="kpi-v">${totalSum} <span style="font-size:0.95rem;color:var(--muted);">/ 200</span></div>
           <div class="kpi-s"><span class="${totalClass.cls}">${totalClass.label} (${totalAvg.toFixed(2)} / 5.0)</span></div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-k">최고 강점 차원</div>
-          <div class="kpi-v" style="font-size:1.18rem;">${strongest.short}</div>
+          <div class="kpi-k">${t.kpiStrong}</div>
+          <div class="kpi-v" style="font-size:1.15rem;">${strongest.shortLabel}</div>
           <div class="kpi-s" style="color:var(--high);">${strongest.sum} / 40 (${strongest.avg.toFixed(2)})</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-k">우선 집중 차원</div>
-          <div class="kpi-v" style="font-size:1.18rem;">${weakest.short}</div>
+          <div class="kpi-k">${t.kpiWeak}</div>
+          <div class="kpi-v" style="font-size:1.15rem;">${weakest.shortLabel}</div>
           <div class="kpi-s" style="color:var(--low);">${weakest.sum} / 40 (${weakest.avg.toFixed(2)})</div>
         </div>
       `;
@@ -1060,7 +1871,7 @@
         return `
           <div>
             <div class="bar-row-top">
-              <span>${item.name}</span>
+              <span>${item.fullLabel}</span>
               <span>${item.sum} / 40 (${item.avg.toFixed(2)})</span>
             </div>
             <div class="bar-bg">
@@ -1074,11 +1885,11 @@
         const cl = classifyScore(item.avg);
         return `
           <tr>
-            <td class="left"><strong>${item.name}</strong></td>
+            <td class="left"><strong>${item.fullLabel}</strong></td>
             <td><strong>${item.sum}</strong></td>
             <td>${item.avg.toFixed(2)}</td>
             <td><span class="${cl.cls}">${cl.label}</span></td>
-            <td class="left">${item.guide[cl.tier]}</td>
+            <td class="left">${item.guideMap[cl.tier]}</td>
           </tr>
         `;
       }).join("");
@@ -1087,32 +1898,59 @@
       document.getElementById("footAvg").textContent = totalAvg.toFixed(2);
       document.getElementById("footGrade").innerHTML = `<span class="${totalClass.cls}">${totalClass.label}</span>`;
       document.getElementById("footNote").textContent =
-        totalAvg >= 4.0
-          ? "다문화적 상황에 대한 수용·소통·조율 역량이 전반적으로 안정적입니다."
-          : (totalAvg >= 3.0
-            ? "기본적인 적응 역량을 갖추었으며, 낮은 차원 중심의 성장이 효과적입니다."
-            : "새로운 문화·관계 맥락에서 심리적 부담이 크므로 점진적 지원과 코칭을 권장합니다.");
+        totalAvg >= 4.0 ? t.footHigh : (totalAvg >= 3.0 ? t.footMid : t.footLow);
+
+      const strongCl = classifyScore(strongest.avg);
+      const weakCl = classifyScore(weakest.avg);
 
       document.getElementById("profileReport").innerHTML = `
-        <h3>종합 프로파일 요약</h3>
+        <h3>${t.reportTitle}</h3>
         <p style="margin:0 0 8px;">
-          • <strong>핵심 강점 (${strongest.short}, ${strongest.avg.toFixed(2)}점):</strong> ${strongest.guide[classifyScore(strongest.avg).tier]}
+          • <strong>${t.strongPrefix} (${strongest.shortLabel}, ${strongest.avg.toFixed(2)}):</strong> ${strongest.guideMap[strongCl.tier]}
         </p>
         <p style="margin:0;">
-          • <strong>보완 포인트 (${weakest.short}, ${weakest.avg.toFixed(2)}점):</strong> ${weakest.guide[classifyScore(weakest.avg).tier]}
+          • <strong>${t.weakPrefix} (${weakest.shortLabel}, ${weakest.avg.toFixed(2)}):</strong> ${weakest.guideMap[weakCl.tier]}
         </p>
       `;
 
-      latestReport = { name, role, exp, ranked, totalSum, totalAvg: totalAvg.toFixed(2), totalGrade: totalClass.label };
+      latestReport = {
+        lang: curLang,
+        name,
+        nat,
+        stay: stayLabel,
+        ranked,
+        totalSum,
+        totalAvg: totalAvg.toFixed(2),
+        totalGrade: totalClass.label
+      };
 
       const sec = document.getElementById("resultSection");
       sec.style.display = "block";
-      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (shouldScroll) {
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
+
+    document.getElementById("langPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".lang-pill");
+      if (!btn) return;
+      document.querySelectorAll(".lang-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      curLang = btn.dataset.lang;
+      document.documentElement.lang = curLang;
+      renderQuestions();
+    });
+
+    document.getElementById("respNat").addEventListener("change", syncOtherNationalityField);
+
+    document.getElementById("toggleKoSub").addEventListener("change", (e) => {
+      showKoSub = e.target.checked;
+      renderQuestions();
+    });
 
     document.getElementById("mpqForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      showResults();
+      showResults(true);
     });
 
     document.getElementById("btnReset").addEventListener("click", () => {
@@ -1120,11 +1958,12 @@
         document.querySelectorAll(".opt-label.active").forEach((l) => l.classList.remove("active"));
         document.querySelectorAll(".q-row.unanswered-focus").forEach((el) => el.classList.remove("unanswered-focus"));
         document.querySelectorAll(".miss-chip").forEach((el) => el.remove());
+        document.getElementById("respNatOther").value = "";
         document.getElementById("warnBox").style.display = "none";
         document.getElementById("resultSection").style.display = "none";
         jumpIdx = 0;
         latestReport = null;
-        updateProgress();
+        renderQuestions();
       }, 0);
     });
 
@@ -1133,16 +1972,16 @@
       const r = latestReport;
       const byKey = Object.fromEntries(r.ranked.map((x) => [x.key, x]));
       const headers = [
-        "참여자", "활용맥락", "타문화경험",
-        "공감_합계", "공감_평균",
+        "언어", "성명_이니셜", "국적", "한국정착기간",
+        "문화적공감_합계", "문화적공감_평균",
         "개방성_합계", "개방성_평균",
-        "주도성_합계", "주도성_평균",
-        "안정성_합계", "안정성_평균",
+        "사회적주도성_합계", "사회적주도성_평균",
+        "정서적안정성_합계", "정서적안정성_평균",
         "유연성_합계", "유연성_평균",
         "전체합계", "전체평균", "종합수준"
       ];
       const values = [
-        r.name, r.role, r.exp,
+        r.lang, r.name, r.nat, r.stay,
         byKey.empathy.sum, byKey.empathy.avg.toFixed(2),
         byKey.openness.sum, byKey.openness.avg.toFixed(2),
         byKey.initiative.sum, byKey.initiative.avg.toFixed(2),
@@ -1161,7 +2000,6 @@
     });
 
     renderQuestions();
-    updateProgress();
   </script>
 </body>
 </html>
